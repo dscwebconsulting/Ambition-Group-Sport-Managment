@@ -21,10 +21,11 @@ Queste informazioni sono state comunicate dall’utente per il progetto; non pro
 - **Hosting attuale:** o2switch SAS. È stato indicato come servizio corrente.
 - **Hosting proposto:** Hostinger, da proporre al cliente; non risulta ancora approvato.
 - **Demo:** Vercel è stato indicato come piattaforma adatta. Account/team, titolarità e accessi per la pubblicazione devono essere concordati.
-- **Fotografie per la demo:** per ora si useranno le foto già presenti sul sito attuale. Diritti, consensi, usi consentiti e disponibilità dei file originali vanno verificati prima di pubblicare la demo online.
+- **Fotografie per la demo:** si useranno le foto già presenti sul sito attuale; diritti, consensi e usi consentiti vanno verificati prima di pubblicare la demo online. Non si richiedono nuovi ritratti.
 - **CMS:** sarà valutato dopo la demo.
 - **Scelta del framework/backend:** da discutere insieme dopo aver raccolto le informazioni sul backend esistente e i vincoli del cliente.
-- **Completezza della demo:** dovrà includere tutte le pagine e tutti i giocatori approvati, non una selezione ridotta.
+- **Fonte dei contenuti della demo:** usare le informazioni già pubblicate sul sito attuale; non chiedere al cliente di ricostruire roster, biografie, storia, servizi, contatti, social o traduzioni.
+- **Completezza della demo:** dovrà includere tutte le pagine e tutti i giocatori presenti sul sito attuale, non una selezione ridotta.
 
 ## Identità e posizionamento pubblicati
 
@@ -36,19 +37,25 @@ Queste informazioni sono state comunicate dall’utente per il progetto; non pro
 - **Bio Instagram:** “International football agency based in 🇮🇹🇦🇪”; “Made for Excellence and Ambition”.
 - **Pubblico dichiarato o implicito:** calciatori, famiglie, club e direttori sportivi. Il brief orienta in particolare a giovani calciatori Gen Z e famiglie, oltre a club e direttori sportivi.
 
+## Risposta del cliente — 4 dicembre 2026
+
+- **Milestones:** quelle di “La nostra storia” riguardano la carriera di George Atangana; quelle in “About” raccontano l’agenzia nel suo complesso. Il sito pubblico usa anche la grafia “Georges Atangana”; per l’organizzazione delle milestones si segue la denominazione indicata dal cliente.
+
 ## Storia e date riportate
 
 | Data | Informazione pubblicata | Nota |
 |---|---|---|
-| 2004 | Georges Atangana viene descritto sul sito come agente FIFA dal 2004. | La formulazione e il titolo professionale attuali vanno confermati dall’agenzia prima della pubblicazione. |
+| 2004 | Georges Atangana viene descritto sul sito come agente FIFA dal 2004. | Informazione riportata dal sito; riutilizzare così com’è nella demo e rivedere il titolo professionale prima della pubblicazione definitiva. |
 | 2009 | LinkedIn indica il 2009 come anno di fondazione dell’azienda. | È una data aziendale distinta dal 2004, riferito alla carriera di Georges. |
 | 2015 | La biografia di Armel Kessie dice che ha iniziato a collaborare con diversi club calcistici. | Compare nella pagina squadra. |
 | 2017 | La stessa biografia dice che Armel è entrato nel team Ambition Group. | La grafia del nome varia tra le pagine. |
 | CAN 2023 | Il blog celebra Franck Kessié campione d’Africa con la Costa d’Avorio. | L’evento è del 2023; la data di pubblicazione del post non è indicata nella pagina consultata. |
-| Inizio 2025 | Un articolo sul sito dice che Tian Varmaz Plava si è unito all’NK Maribor; cita il primo contratto professionistico, un precedente all’Olimpija Ljubljana, un periodo di allenamento con l’Hull City e la nazionale slovena U17. | Il testo dell’articolo riporta anche l’anno di nascita 2008: verificare necessità, consenso e compatibilità con le regole del brief prima di riutilizzarlo. |
-| Data di pubblicazione non verificata | Un articolo del blog parla del centesimo match di Franck Kessié con Al Ahli in Arabia Saudita. | Il dato contrasta con il club “Atalanta BC” mostrato nella lista giocatori della homepage; verificare prima di riutilizzare qualsiasi club. |
+| Inizio 2025 | Un articolo sul sito dice che Tian Varmaz Plava si è unito all’NK Maribor; cita il primo contratto professionistico, un precedente all’Olimpija Ljubljana, un periodo di allenamento con l’Hull City e la nazionale slovena U17. | Il testo riporta anche l’anno di nascita 2008. Per minimizzare i dati, non includere l’anno di nascita nella demo se non è necessario al contenuto. |
+| Data di pubblicazione non verificata | Un articolo del blog parla del centesimo match di Franck Kessié con Al Ahli in Arabia Saudita. | Il dato contrasta con il club “Atalanta BC” mostrato nella lista giocatori della homepage; nel demo non usare l’articolo come fonte del club attuale. |
 
-Il sito attribuisce a Georges l’espansione dell’attività in Emirati Arabi Uniti, Qatar, Cina, India, Russia e Stati Uniti e dice che parla italiano, francese e inglese. La bio Instagram descrive l’agenzia come basata in Italia e negli Emirati. Sono informazioni aziendali da riconfermare con il cliente.
+Il blog è una sezione del sito attuale, ma non è richiesto dal brief per il nuovo sito. Per il progetto, “News” rimanda alle Stories/Highlights Instagram; non è prevista la migrazione di un archivio blog nella demo.
+
+Il sito attribuisce a Georges l’espansione dell’attività in Emirati Arabi Uniti, Qatar, Cina, India, Russia e Stati Uniti e dice che parla italiano, francese e inglese. La bio Instagram descrive l’agenzia come basata in Italia e negli Emirati. Per la demo si riportano le informazioni pubblicate sul sito; eventuali verifiche prima della pubblicazione definitiva non richiedono una nuova raccolta di contenuti per la demo.
 
 ## Servizi
 
@@ -63,7 +70,7 @@ Il brief richiede che nella nuova esperienza questi servizi siano raccontati com
 
 ## Persone e ruoli pubblicati
 
-Le pagine homepage e La squadra non sono perfettamente allineate. La tabella riassume i ruoli mostrati; il roster attuale va validato dall’agenzia.
+Le pagine homepage e La squadra non sono perfettamente allineate. La tabella riassume i ruoli mostrati; per la demo si riutilizzano i contenuti correnti e si mantengono annotate le discrepanze tra pagine.
 
 | Persona | Ruolo pubblicato | Dettagli pubblicati / note |
 |---|---|---|
@@ -91,7 +98,7 @@ La homepage italiana consultata mostra questi nomi e club. Sono i dati esposti d
 | Koné Samba | Yverdon-Sport / Club di calcio Yverdon-Sport |
 | Mamadou Koné | FC Lorient |
 
-Prima di trasferire i nomi nel nuovo sito, confermare che ogni persona sia un assistito rappresentabile secondo le regole applicabili, verificare club e grafia, e acquisire le autorizzazioni per immagine e testo. Per i minori valgono i requisiti specifici del brief; la revisione finale spetta al legale.
+Per la demo si riportano i nomi e i club come appaiono nelle pagine correnti, annotando le discrepanze senza richiedere nuovi dati al cliente. Per i minori si applicano minimizzazione e requisiti sui consensi del brief; la verifica legale resta necessaria prima della pubblicazione definitiva.
 
 ## Sito e contenuti digitali attuali
 
@@ -145,15 +152,14 @@ Per Giocatori il brief descrive figurine con foto, nome, ruolo, club e bandiera;
 
 Il brief impone vincoli su consensi per atleti minorenni, dati minimizzati, rimozione rapida dopo revoca, presenza dei soli assistiti effettivi, conformità privacy/cookie, stemmi dei club solo a scopo informativo e nessun elemento Panini o di altri marchi di figurine. La verifica legale finale è a carico di un legale.
 
-## Verifiche prioritarie prima della bozza
+## Criteri di riuso e controlli per la demo
 
-1. Confermare ragione sociale, sede, email e dati legali da pubblicare; il dominio di progetto indicato dall’utente è https://www.ambitiongroupsport.com.
-2. Allineare pagina LinkedIn, sito e bio Instagram al dominio e alla descrizione ufficiali.
-3. Confermare roster, club, stato di rappresentanza, grafie, ruoli e composizione attuale della squadra.
-4. Chiarire la differenza tra “La nostra storia” e “Milestones” elencati anche sotto About.
-5. Ricevere logo e testi definitivi e traduzioni IT/EN/FR; confermare diritti e consensi per le foto già presenti sul sito e ottenere gli originali o le immagini mancanti.
-6. Dopo la demo, definire il CMS e il processo per approvare, pubblicare, archiviare e rimuovere schede e contenuti in caso di revoca.
-7. Far rivedere informative, cookie, contatto, consensi dei minori, stemmi e impegno sociale dal legale e dai titolari delle autorizzazioni.
+- Riutilizzare le informazioni già pubblicate sul sito corrente; non richiedere al cliente di fornire di nuovo contenuti, roster, biografie, recapiti, collegamenti o traduzioni.
+- Per pagine discordanti, conservare in questo dossier il riferimento alla fonte e rappresentare nella demo le informazioni come pubblicate, senza inventare una riconciliazione.
+- Usare le immagini già presenti sul sito; prima di rendere pubblica la demo, verificare i diritti e i consensi, soprattutto per i minorenni e per gli stemmi di club.
+- Applicare la distinzione sulle milestones fornita dal cliente: carriera di George Atangana in “La nostra storia”, agenzia nel suo complesso in “About”.
+- Rinviare alla fase successiva alla demo le scelte su CMS/coding agent e hosting di produzione.
+- Prima del lancio definitivo, far rivedere dal legale informative, cookie, modulo contatti, consensi e uso degli stemmi; non raccogliere questi dati di nuovo per la demo.
 
 ## Fonti consultate
 
