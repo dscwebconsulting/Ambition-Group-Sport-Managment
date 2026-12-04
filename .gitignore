@@ -1,0 +1,22 @@
+# Dipendenze e build (lo stack sarà definito dopo la demo)
+node_modules/
+dist/
+build/
+.next/
+.vercel/
+coverage/
+
+# Configurazione locale e segreti
+.env
+.env.*
+!.env.example
+
+# File locali di sistema/editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# File temporanei di progetto
+/tmp/
