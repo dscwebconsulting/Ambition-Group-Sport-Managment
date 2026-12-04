@@ -119,6 +119,18 @@ La demo può partire da contenuti locali strutturati; il CMS va selezionato prim
 
 Il processo deve ridurre al minimo le informazioni personali, soprattutto per atleti minorenni. Consensi e procedure di conservazione/rimozione richiedono approvazione legale.
 
+### Valutazione preliminare della gestione contenuti
+
+Il CMS non è ancora stato scelto: questa è una proposta da verificare dopo la demo con il cliente.
+
+| Opzione | Valutazione per il progetto |
+|---|---|
+| CMS custom sviluppato da zero | Non consigliato in prima battuta: richiede più tempo, sicurezza e manutenzione per funzioni amministrative che non sono il valore centrale del sito. |
+| WordPress o altro CMS installato su Hostinger | Possibile, ma Hostinger è l’hosting, non un singolo CMS proprietario. La sua piattaforma consente di installare CMS come WordPress; l’album interattivo resterebbe da realizzare come frontend custom e andrebbe collegato al CMS. Hostinger offre anche un Website Builder distinto, da valutare separatamente. [Guida Hostinger ai metodi per creare un sito](https://www.hostinger.com/support/2458059-how-to-create-a-website-in-hostinger/) |
+| Contenuti strutturati aggiornati tramite coding agent | Proposta preferita se il cliente ha una persona a proprio agio con il coding agent: il sito resta custom e l’agente modifica solo i dati delle schede, dello staff, della storia e delle traduzioni tramite una richiesta di revisione. Ogni modifica passa da controlli e anteprima prima della pubblicazione; l’agente non modifica direttamente il sito live. |
+
+**Indirizzo consigliato:** frontend custom per l’album e contenuti strutturati; coding agent del cliente come modalità di aggiornamento iniziale, con modifiche revisionabili e anteprima. Se il cliente preferisce un pannello visuale o più editor non tecnici, valutare un CMS headless o WordPress collegato al frontend. Non serve costruire un CMS da zero. La scelta dipende da chi aggiornerà i contenuti e da quanto il cliente si sente a suo agio con il flusso Git e agent.
+
 ## Prestazioni, accessibilità e SEO
 
 - Generare pagine e contenuti in modo leggero; usare immagini WebP/AVIF dimensionate, caricamento differito per immagini fuori schermo e font locali.
@@ -188,7 +200,7 @@ Le risposte già ricevute dall’utente sono riportate in “Decisioni e dati co
 ### Backend, hosting, dominio e repository
 
 19. Quale backend o CMS usa oggi il sito? Potete indicarci fornitore, accessi o referente tecnico, API disponibili, vincoli e procedure di backup?
-20. Dopo la demo, quali contenuti dovrà poter aggiornare il personale senza sviluppatore e chi saranno gli editor? Il CMS dovrà gestire ruoli, approvazioni, versioni linguistiche e rimozione immediata delle schede?
+20. Dopo la demo, chi aggiornerà i contenuti e con quale interfaccia: pannello visuale CMS oppure coding agent del cliente che propone modifiche revisionabili? Quanti editor ci saranno e quali requisiti servono per ruoli, approvazioni, versioni linguistiche e rimozione immediata delle schede?
 21. L’hosting di produzione resterà su o2switch SAS o il cliente vuole valutare la proposta Hostinger? Chi è titolare dell’account e chi gestisce DNS, posta, backup e rinnovi?
 22. Per pubblicare la demo su Vercel, quale account/team e progetto dovranno esserne titolari? Chi autorizza l’accesso e la visibilità del link?
 23. Quale organizzazione o account GitHub deve possedere il repository del progetto? Confermate repository privato e nominativi/ruoli da invitare?
