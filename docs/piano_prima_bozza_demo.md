@@ -1,7 +1,7 @@
 # Piano ufficiale per la prima bozza e la demo
 
 **Progetto:** nuovo sito Ambition Group Sport Management  
-**Versione:** 1.1 — 4 dicembre 2026
+**Versione:** 1.2 — 6 dicembre 2026
 
 **Base informativa:** brief del cliente, sito e profili pubblici. I dati pubblici e le discrepanze sono raccolti in info_cliente.md.
 
@@ -13,22 +13,23 @@ Il brief definisce il perimetro richiesto. Le decisioni comunicate dall’utente
 |---|---|---|
 | Dominio del progetto | Confermato dall’utente | [https://www.ambitiongroupsport.com](https://www.ambitiongroupsport.com) |
 | Hosting attuale | Confermato dall’utente | o2switch SAS. È il servizio attuale, non una scelta confermata per il nuovo sito. |
-| Hosting futuro | Da discutere col cliente | Verrà proposto Hostinger; non è ancora approvato. |
+| Hosting di produzione | Confermato dal cliente | Hostinger approvato il 6 dicembre 2026. L’account e gli accessi operativi restano da definire. |
+| Motivazione Hostinger | Esperienza riferita dall’utente | L’utente segnala una buona integrazione AI, gestione chiara di hosting e dominio e possibilità di condividere l’account per dare autonomia al cliente. |
 | Demo | Confermato dall’utente | Vercel va bene per la demo. Account/team, titolarità e accessi vanno definiti prima del deploy. |
-| CMS | Decisione di progetto | Si valuterà dopo la demo. La demo userà contenuti locali strutturati e non dipenderà da un backend definitivo. |
+| Aggiornamento contenuti | Confermato dal cliente | Va bene usare l’AI/coding agent. L’utente spiegherà al cliente come usarlo. Resta da definire se si userà il coding agent del cliente o l’integrazione AI che l’utente apprezza in Hostinger. |
 | Framework e backend | Da definire insieme | La scelta tecnica sarà discussa dopo aver chiarito il backend esistente e i vincoli del cliente. |
 | Fonte dei contenuti demo | Confermata dall’utente | Si riutilizzano le informazioni già pubblicate sul sito attuale; non si chiede al cliente di fornire di nuovo dati, testi o collegamenti. |
 | Milestones | Chiarimento del cliente | “La nostra storia” racconta le tappe della carriera di George Atangana; quelle in “About” raccontano l’agenzia nel suo complesso. |
-| Fotografie persone | Decisione per la demo | Per ora si usano le foto già presenti sul sito attuale; completezza, diritti, consensi e file originali vanno verificati prima di qualsiasi pubblicazione. |
+| Fotografie persone | Decisione per la demo | Si usano le foto già presenti sul sito attuale; diritti e consensi vanno verificati prima della pubblicazione online. Non si richiedono nuovi ritratti. |
 | Completezza | Requisito confermato | La demo include tutte le pagine e tutte le figurine dei giocatori presenti sul sito attuale, in IT/EN/FR. Non verrà presentata una selezione di una o due pagine o giocatori. |
-| Percorsi lingua | Proposta basata sul sito attuale | Mantenere francese sulla root (`/`), italiano su `/it/` e inglese su `/en/`; il brief chiede tre lingue e URL diretti, non prescrive i percorsi esatti. |
+| Lingua principale e selettore | Confermati dal cliente | Inglese come lingua principale; selettore IT/EN/FR ben visibile all’ingresso. Il brief richiede URL diretti, ma non prescrive i percorsi esatti. |
 | News | Requisito del brief | Link alle Stories/Highlights Instagram. Il brief non richiede un blog o la migrazione di un archivio. |
 
 ## Obiettivo della demo
 
 Mostrare come l’identità di Ambition Group possa diventare un album digitale sfogliabile, moderno e mobile-first. La demo deve rendere chiaro in pochi secondi chi è l’agenzia, come accompagna un calciatore e come esplorare la rosa e la storia.
 
-La demo verifica navigazione, leggibilità e qualità delle transizioni su desktop e telefono. Non costituisce il sito pubblicabile, il CMS definitivo o una verifica legale.
+La demo verifica navigazione, leggibilità e qualità delle transizioni su desktop e telefono. Non costituisce il sito di produzione, l’integrazione dell’agente AI per aggiornare i contenuti o una verifica legale.
 
 **Principio di completezza:** la demo comprende tutte le pagine previste, tutte le figurine dei giocatori presenti sul sito attuale e le versioni linguistiche IT/EN/FR. Nessuna pagina o giocatore viene lasciato fuori per ridurre il prototipo. Le informazioni si ricavano dal sito esistente; diritti e consensi delle immagini restano da verificare prima di pubblicare la demo online.
 
@@ -45,6 +46,7 @@ La mappa segue il brief: copertina più quattro sezioni. La sezione News è un c
 
 - **Copertina**
   - Logo, promessa e quattro ingressi ben distinguibili.
+  - Selettore IT/EN/FR ben visibile fin dall’ingresso, come richiesto dal cliente.
   - Indice sempre raggiungibile con un solo tocco.
 - **Giocatori**
   - Album giocatori.
@@ -64,7 +66,7 @@ La mappa segue il brief: copertina più quattro sezioni. La sezione News è un c
 
 La distinzione tra le due serie di milestones è stata chiarita dal cliente: la prima riguarda la carriera di George Atangana; la seconda l’agenzia nel suo complesso.
 
-Proposta di implementazione: mantenere i percorsi lingua del sito attuale — francese sulla root (`/`), italiano su `/it/`, inglese su `/en/`. Il brief richiede URL diretti per le sezioni, senza specificare questi percorsi. Ogni sezione richiesta avrà un URL diretto; i link funzioneranno anche senza animazioni.
+L’inglese è la lingua principale e il selettore IT/EN/FR deve essere evidente all’ingresso. Il brief richiede URL diretti per le sezioni, senza specificare lo schema dei percorsi linguistici; lo schema verrà definito nell’implementazione. Ogni sezione richiesta avrà un URL diretto.
 
 ## Interazioni richieste e proposte di realizzazione
 
@@ -117,21 +119,13 @@ La scelta operativa per la demo è riutilizzare le foto del sito attuale; la lor
 
 Per i file riutilizzati si conserva la fonte. La verifica dei diritti, dei consensi e della procedura di rimozione per i minori segue quanto richiesto dal brief; l’ottimizzazione delle immagini è una scelta tecnica per rispettare il requisito di prestazioni su connessioni lente.
 
-### Requisiti CMS per la fase di sviluppo
+### Aggiornamento dei contenuti tramite AI
 
-Il brief richiede che l’agenzia possa aggiornare senza sviluppatore le schede, i testi e le traduzioni, e che i contenuti siano rimossi rapidamente quando viene revocato un consenso. Non indica un CMS, ruoli editoriali o funzioni di pianificazione; queste scelte non sono requisiti definiti. Il CMS sarà valutato dopo la demo, come deciso dall’utente.
+Il brief richiede che l’agenzia possa modificare autonomamente schede, testi e traduzioni e rimuovere rapidamente contenuti in caso di revoca del consenso. Il cliente ha accettato la proposta di usare l’AI/coding agent per queste modifiche; l’utente spiegherà al cliente come usarlo.
 
-### Valutazione preliminare della gestione contenuti
+Non è stato scelto uno specifico agente né definito il modo in cui si collegherà al repository. L’utente riferisce una buona esperienza con l’integrazione AI di Hostinger; non è ancora deciso se usare quella o il coding agent del cliente. Proposta tecnica da definire in implementazione: circoscrivere le modifiche dell’agente ai contenuti, controllare che le tre lingue restino complete e visualizzare un’anteprima prima della pubblicazione. Questi controlli descrivono una possibile realizzazione, non requisiti aggiuntivi del brief.
 
-Le opzioni qui sotto sono una valutazione tecnica successiva alla richiesta dell’utente; non sono prescrizioni del brief.
-
-| Opzione | Valutazione per il progetto |
-|---|---|
-| CMS custom sviluppato da zero | Non consigliato in prima battuta: richiede più tempo, sicurezza e manutenzione per funzioni amministrative che non sono il valore centrale del sito. |
-| WordPress su Hostinger | Possibile se si sceglie Hostinger come hosting: Hostinger consente di installare WordPress. L’album resterebbe frontend custom e l’integrazione con WordPress andrebbe progettata. [Guida Hostinger](https://www.hostinger.com/support/2458059-how-to-create-a-website-in-hostinger/) |
-| Contenuti strutturati aggiornati tramite coding agent | Coerente con l’opzione proposta dall’utente se il cliente dispone di un coding agent. Si può limitarlo ai file dei contenuti e far revisionare le modifiche prima della pubblicazione; questo flusso è una proposta, non un requisito del brief. |
-
-**Valutazione preliminare:** non sviluppare un CMS custom da zero. L’opzione coding agent con contenuti strutturati è la più vicina all’ipotesi discussa dall’utente; WordPress su Hostinger resta un’alternativa. La scelta è rinviata a dopo la demo.
+Al momento non è previsto un CMS visuale dedicato. Hostinger è la piattaforma di hosting approvata; la scelta dell’hosting non determina quale strumento AI o CMS si userà.
 
 ## Prestazioni e accessibilità
 
@@ -183,13 +177,12 @@ Per la demo non si chiedono al cliente nuove informazioni di contenuto: roster, 
 ### Prima dello sviluppo e della pubblicazione definitiva
 
 4. Il backend o CMS attuale va mantenuto o integrato? Chi può concedere l’accesso tecnico o indicare il referente?
-5. Dopo la demo, il cliente preferisce un pannello visuale o il flusso con il proprio coding agent, tramite modifiche revisionabili e anteprima? Chi approverà le modifiche prima della pubblicazione?
-6. Per la produzione si manterrà o2switch SAS o si valuterà Hostinger? Chi gestisce hosting, DNS, posta, backup e rinnovi?
-7. Per il sito finale si mantiene il modulo contatti attuale? Chi approva eventuali aggiornamenti di privacy, cookie e consensi prima della pubblicazione?
+5. Si userà l’integrazione AI di Hostinger o il coding agent già usato dal cliente? Chi sarà autorizzato a usarlo e a revisionare le modifiche?
+6. Chi sarà intestatario e amministratore dell’account Hostinger approvato? Quali permessi saranno assegnati al cliente tramite account sharing e chi gestirà DNS, posta, backup e rinnovi?
 
 ## Fuori dallo scope della prima demo
 
-- CMS e autenticazione amministrativa pronti per la produzione.
+- Configurazione e spiegazione del flusso AI/coding agent: da definire in implementazione/consegna, non parte della demo visuale.
 - Apertura della bustina promozionale prevista come fase successiva.
 - Preventivo di sviluppo completo, costi ricorrenti e condizioni di manutenzione.
 - La demo non sostituisce la verifica legale dei diritti d’immagine, dei consensi e delle informative.

@@ -13,19 +13,28 @@ Questo documento distingue:
 
 Il profilo Instagram è stato consultato direttamente il 3 dicembre 2026. La consultazione pubblica mostra profilo, bio, link, conteggi e date della griglia; Instagram richiede l’accesso per leggere i singoli post. LinkedIn è stato consultato tramite la sua pagina pubblica e l’indice web. I conteggi dei follower cambiano nel tempo.
 
-## Aggiornamenti operativi confermati dall’utente — 4 dicembre 2026
+## Aggiornamenti operativi comunicati dall’utente — 4 dicembre 2026
 
 Queste informazioni sono state comunicate dall’utente per il progetto; non provengono dal sito o dal brief e non vanno attribuite al cliente come approvazioni.
 
 - **Dominio del progetto:** https://www.ambitiongroupsport.com.
 - **Hosting attuale:** o2switch SAS. È stato indicato come servizio corrente.
-- **Hosting proposto:** Hostinger, da proporre al cliente; non risulta ancora approvato.
+- **Hostinger:** proposto dall’utente come possibile hosting di produzione.
 - **Demo:** Vercel è stato indicato come piattaforma adatta. Account/team, titolarità e accessi per la pubblicazione devono essere concordati.
 - **Fotografie per la demo:** si useranno le foto già presenti sul sito attuale; diritti, consensi e usi consentiti vanno verificati prima di pubblicare la demo online. Non si richiedono nuovi ritratti.
-- **CMS:** sarà valutato dopo la demo.
 - **Scelta del framework/backend:** da discutere insieme dopo aver raccolto le informazioni sul backend esistente e i vincoli del cliente.
 - **Fonte dei contenuti della demo:** usare le informazioni già pubblicate sul sito attuale; non chiedere al cliente di ricostruire roster, biografie, storia, servizi, contatti, social o traduzioni.
 - **Completezza della demo:** dovrà includere tutte le pagine e tutti i giocatori presenti sul sito attuale, non una selezione ridotta.
+
+## Risposte del cliente — 6 dicembre 2026
+
+- **Hosting di produzione:** Hostinger va bene.
+- **Lingua:** inglese come lingua principale; il selettore per le lingue va reso ben visibile all’ingresso. Il brief richiede italiano, inglese e francese.
+- **Modifiche autonome:** approvata la proposta di usare l’AI/coding agent. L’utente spiegherà al cliente come usarlo.
+
+## Esperienza dell’utente con Hostinger — 6 dicembre 2026
+
+- L’utente riferisce che l’integrazione AI è ottima, che la gestione di hosting e dominio è chiara e che la condivisione dell’account può dare autonomia al cliente. Questo è un riscontro dell’utente, non una dichiarazione del cliente.
 
 ## Identità e posizionamento pubblicati
 
@@ -158,7 +167,7 @@ Il brief impone vincoli su consensi per atleti minorenni, dati minimizzati, rimo
 - Per pagine discordanti, conservare in questo dossier il riferimento alla fonte e rappresentare nella demo le informazioni come pubblicate, senza inventare una riconciliazione.
 - Usare le immagini già presenti sul sito; prima di rendere pubblica la demo, verificare i diritti e i consensi, soprattutto per i minorenni e per gli stemmi di club.
 - Applicare la distinzione sulle milestones fornita dal cliente: carriera di George Atangana in “La nostra storia”, agenzia nel suo complesso in “About”.
-- Rinviare alla fase successiva alla demo le scelte su CMS/coding agent e hosting di produzione.
+- Dopo la demo definire l’agente AI specifico e la relativa integrazione/accessi; Hostinger è già approvato per la produzione.
 - Prima del lancio definitivo, far rivedere dal legale informative, cookie, modulo contatti, consensi e uso degli stemmi; non raccogliere questi dati di nuovo per la demo.
 
 ## Fonti consultate
