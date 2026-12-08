@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import { brandImages } from '../data/images';
+
+interface Props {
+  currentPath: string;
+  sectionCode?: string;
+  sectionTitle?: string;
+}
+
+const { currentPath, sectionCode = 'COVER', sectionTitle = 'Album 2026' } = Astro.props;
+
+const navItems = [
+  { href: '/', code: '00', label: 'Cover' },
+  { href: '/players', code: '01', label: 'Players' },
+  { href: '/our-story', code: '02', label: 'Our Story' },
+  { href: '/about', code: '03', label: 'About' },
+  { href: '/social-commitment', code: '04', label: 'Social Commitment' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--ag-border)] bg-[var(--ag-paper)]/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div class="flex items-center gap-3">
+      <a
+        href="/"
+        class="group flex items-center gap-2.5 rounded-md focus-visible:outline-2"
+        aria-label="Ambition Group Sport Management - Cover"
+      >
+        <div class="flex h-10 w-10 items-center justify-center rounded-md bg-[var(--ag-navy)] p-1.5 shadow-sm transition-transform group-hover:scale-105">
+          <Image
+            src={brandImages.logoMain}
+            alt="AG Sport logo"
+            width={64}
+            height={64}
+            class="h-full w-full object-contain"
+          />
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-display block text-sm font-bold tracking-[0.14em] text-[var(--ag-navy)] uppercase">
+            Ambition Group
+          </span>
+          <span class="block text-[11px] font-medium tracking-wider text-[var(--ag-muted)] uppercase">
+            {sectionCode} · {sectionTitle}
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <nav aria-label="Primary sections" class="hidden items-center gap-1 lg:flex">
+      {
+        navItems.map((item) => {
+          const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'rounded-md px-3 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors',
+                isActive
+                  ? 'bg-[var(--ag-navy)] text-white'
+                  : 'text-[var(--ag-navy)] hover:bg-[var(--ag-paper-alt)]',
+              ]}
+            >
+              <span class="mr-1 text-[var(--ag-red)]">{item.code}</span>
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <!-- Language switcher: EN active, IT/FR placeholder for first draft -->
+      <div
+        class="relative flex items-center rounded-md border border-[var(--ag-border)] bg-[var(--ag-paper-alt)] p-0.5 text-xs font-bold"
+        role="group"
+        aria-label="Language selector"
+      >
+        <span
+          class="rounded bg-[var(--ag-navy)] px-2 py-1 text-white"
+          aria-current="true"
+        >
+          EN
+        </span>
+        <button
+          type="button"
+          data-lang-placeholder="IT"
+          class="rounded px-2 py-1 text-[var(--ag-muted)] transition-colors hover:text-[var(--ag-navy)]"
+          title="Italian version coming in full multilingual release"
+        >
+          IT
+        </button>
+        <button
+          type="button"
+          data-lang-placeholder="FR"
+          class="rounded px-2 py-1 text-[var(--ag-muted)] transition-colors hover:text-[var(--ag-navy)]"
+          title="French version coming in full multilingual release"
+        >
+          FR
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="open-index-btn"
+        class="inline-flex items-center gap-1.5 rounded-md border border-[var(--ag-navy)] bg-[var(--ag-navy)] px-3 py-1.5 text-xs font-bold tracking-wider text-white uppercase transition-colors hover:bg-[var(--ag-red)] hover:border-[var(--ag-red)]"
+        aria-haspopup="dialog"
+        aria-controls="album-index-dialog"
+      >
+        <span>Index</span>
+      </button>
+    </div>
+  </div>
+  <div
+    id="lang-toast"
+    role="status"
+    aria-live="polite"
+    class="hidden border-t border-[var(--ag-border)] bg-[var(--ag-navy)] px-4 py-1.5 text-center text-xs text-white"
+  >
+    English draft active. Italian and French routes will be connected in the multilingual pass.
+  </div>
+</header>
+
+<dialog
+  id="album-index-dialog"
+  aria-labelledby="album-index-title"
+  class="m-auto w-[min(92vw,34rem)] rounded-xl border-2 border-[var(--ag-navy)] bg-[var(--ag-paper)] p-0 text-[var(--ag-ink)] shadow-2xl backdrop:bg-[var(--ag-navy)]/70 backdrop:backdrop-blur-xs"
+>
+  <div class="flex items-center justify-between border-b border-[var(--ag-border)] bg-[var(--ag-navy)] px-5 py-4 text-white">
+    <div>
+      <p class="text-[11px] font-semibold tracking-[0.18em] text-white/75 uppercase">
+        Ambition Group Sport Management
+      </p>
+      <h2 id="album-index-title" class="font-display text-2xl font-bold tracking-wide uppercase">
+        Album Index
+      </h2>
+    </div>
+    <button
+      type="button"
+      id="close-index-btn"
+      class="rounded-md border border-white/25 px-3 py-1 text-xs font-bold tracking-wider uppercase hover:bg-[var(--ag-red)] hover:border-[var(--ag-red)]"
+    >
+      Close
+    </button>
+  </div>
+  <nav aria-label="Album index" class="divide-y divide-[var(--ag-border)] p-3">
+    {
+      navItems.map((item) => {
+        const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'flex items-center justify-between rounded-lg px-4 py-3.5 transition-colors',
+              isActive ? 'bg-[var(--ag-paper-alt)] font-bold' : 'hover:bg-[var(--ag-paper-alt)]',
+            ]}
+          >
+            <div class="flex items-center gap-3">
+              <span class="font-display text-xl font-extrabold text-[var(--ag-red)]">{item.code}</span>
+              <span class="text-base font-semibold text-[var(--ag-navy)]">{item.label}</span>
+            </div>
+            <span class="text-xs font-semibold tracking-wider text-[var(--ag-muted)] uppercase">
+              {isActive ? 'Current' : 'Open →'}
+            </span>
+          </a>
+        );
+      })
+    }
+  </nav>
+</dialog>

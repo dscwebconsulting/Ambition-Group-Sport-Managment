@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "language": "en",
+    "availableLanguages": ["en", "it", "fr"],
+    "languageSwitchStatus": "placeholder-for-demo",
+    "sourceDomain": "https://www.ambitiongroupsport.com/en/",
+    "extractedAt": "2026-12-07"
+  },
+  "brand": {
+    "name": "Ambition Group Sport Management",
+    "shortName": "AG Sport",
+    "slogan": "All together and united, let's try to make our dreams come true",
+    "values": ["Proximity", "Quality", "Expertise", "Vision"],
+    "email": "info@ambitiongroup.it",
+    "instagramUrl": "https://www.instagram.com/ambitiongroupsportmanagement/",
+    "linkedinUrl": "https://www.linkedin.com/company/ambition-group-sport-management/",
+    "legal": {
+      "companyName": "Ambition Group Sport Management S.R.L.",
+      "vatNumber": "03333821209",
+      "shareCapital": "€10,000",
+      "address": "Via Santo Stefano, 40, Bologna 40125, Italy"
+    }
+  },
+  "playersSection": {
+    "intro": "A selective approach to quality collaboration: we favour in-depth relationships with a limited number of elite players.",
+    "newsLinkLabel": "Instagram Stories & Highlights",
+    "newsLinkUrl": "https://www.instagram.com/ambitiongroupsportmanagement/",
+    "players": [
+      {
+        "id": "franck-kessie",
+        "name": "Franck Kessié",
+        "club": "Atalanta BC",
+        "image": "assets/source/players/franck-kessie.png",
+        "special": true,
+        "specialNote": "CAN 2023 Champion with Côte d'Ivoire (reported in site blog)."
+      },
+      {
+        "id": "kouame-autonne",
+        "name": "Kouamé Autonne",
+        "club": "United Football Club",
+        "image": "assets/source/players/kouame-autonne.png",
+        "special": false
+      },
+      {
+        "id": "jonathan-ngock-italeng",
+        "name": "Jonathan Ngock Italeng",
+        "club": "FC Südtirol",
+        "image": "assets/source/players/jonathan-ngock-italeng.png",
+        "special": false
+      },
+      {
+        "id": "tian-varmaz-plava",
+        "name": "Tian Varmaz Plava",
+        "club": "NK Maribor U19",
+        "image": "assets/source/players/tian-varmaz-plava.png",
+        "special": false,
+        "minorConsentRequiredBeforePublish": true
+      },
+      {
+        "id": "lenny-sylla",
+        "name": "Lenny Sylla",
+        "club": "Stade De Reims",
+        "image": "assets/source/players/lenny-sylla.webp",
+        "special": false
+      },
+      {
+        "id": "bradley-tshiteya",
+        "name": "Bradley Tshiteya",
+        "club": "RAAL La Louvière",
+        "image": "assets/source/players/bradley-tshiteya.webp",
+        "special": false
+      },
+      {
+        "id": "kone-samba",
+        "name": "Koné Samba",
+        "club": "Yverdon-Sport Football Club",
+        "image": "assets/source/players/kone-samba.png",
+        "special": false
+      },
+      {
+        "id": "mamadou-kone",
+        "name": "Mamadou Koné",
+        "club": "FC Lorient",
+        "image": "assets/source/players/mamadou-kone.png",
+        "special": false
+      }
+    ]
+  },
+  "ourStory": {
+    "subject": "George Atangana",
+    "milestones": [
+      {
+        "year": "2004",
+        "title": "FIFA Agent Accreditation",
+        "description": "Georges Atangana begins his career as a FIFA agent in 2004, laying the foundation for an international career management practice."
+      },
+      {
+        "year": "International Rise",
+        "title": "Supporting Top Talents Worldwide",
+        "description": "Marked by in-depth knowledge, unwavering passion and unrivalled expertise, his career contributes to the international rise of numerous players."
+      },
+      {
+        "year": "Global Expansion",
+        "title": "Emerging Football Markets",
+        "description": "Expanding operations into the United Arab Emirates, Qatar, China, India, Russia and the United States with a visionary approach."
+      },
+      {
+        "year": "Multilingual Leadership",
+        "title": "Italian, French and English",
+        "description": "Fluent in Italian, French and English, facilitating communication and negotiations across international contexts."
+      }
+    ]
+  },
+  "about": {
+    "intro": "Ambition Group offers a variety of services designed to support its customers both on and off the ground, allowing each individual to focus fully on their area of expertise.",
+    "services": [
+      {
+        "id": "athletic-representation",
+        "title": "Athletic representation",
+        "subtitle": "Partnership for Quality and Proximity",
+        "description": "As an accredited intermediary with the highest authorities in world football, Ambition Group ensures that its clients get the best opportunities available, offering skilful negotiation of contracts and sponsorship, ongoing career development and, above all, human contact."
+      },
+      {
+        "id": "career-management",
+        "title": "Career Management",
+        "subtitle": "Global and Strategic Representation",
+        "description": "Ambition Group Sport Management manages all aspects of the representation of footballers, coaches and other athletes, finding them the best possible professional situation and skilfully negotiating their contracts."
+      },
+      {
+        "id": "legal-financial-support",
+        "title": "Legal and Financial Support",
+        "subtitle": "Legal advice and comprehensive support",
+        "description": "Our team is made up of the best legal consultants in the world of football and in general. We manage and handle all your intellectual property and image rights, contracts and sponsorship agreements. We take care of all your legal obligations and commitments so that you can concentrate on your performance."
+      },
+      {
+        "id": "marketing-image-rights",
+        "title": "Marketing and Image Rights",
+        "subtitle": "Image Rights Strategies and Partnerships",
+        "description": "Thanks to our extensive expertise in the legal field and in the marketing of image rights, we offer advice and guidance, as well as arrangements in terms of legal protection, for the conclusion of our athletes' commercial contracts. AG works with various international brands and sports equipment suppliers from all over the world."
+      }
+    ],
+    "agencyMilestones": [
+      {
+        "year": "2009",
+        "title": "Agency Foundation",
+        "description": "Ambition Group Sport Management founded (year reported on official LinkedIn profile), establishing its headquarters in Italy."
+      },
+      {
+        "year": "2017",
+        "title": "Scouting Network Growth",
+        "description": "Expansion of the talent identification department with Armel Kessie joining the Ambition Group team after working with football clubs since 2015."
+      },
+      {
+        "year": "2023–2026",
+        "title": "International Presence & Milestones",
+        "description": "Operating between Italy and the UAE, celebrating major milestones including Franck Kessié's CAN 2023 title and emerging talents such as Tian Varmaz Plava."
+      }
+    ],
+    "staff": [
+      {
+        "name": "Georges Atangana",
+        "role": "Founder & CEO",
+        "bio": "Founded by Georges, a FIFA agent since 2004, Ambition Group Sport Management has established itself as a leading agency in the international market, specialising in the career management of footballers worldwide."
+      },
+      {
+        "name": "Prince Armel Kessie",
+        "role": "Head of Talent Identification",
+        "bio": "Armel Kessie is an innovative and passionate footballer who has been following the game since childhood. In 2015, he began working with several football clubs and in 2017, he joined the Ambition Group team."
+      },
+      {
+        "name": "Faisal Ondobo",
+        "role": "Head of Talent Identification",
+        "bio": "Faisal is passionate about football and has a wealth of experience in discovering young talent, specialising in identifying talent from often overlooked and underrated leagues and regions, including AFCON categories from U16 to Seniors."
+      },
+      {
+        "name": "Abdel Bedi",
+        "role": "Scout",
+        "bio": "Abdel combines work and passion on a daily basis to develop AG Sport, criss-crossing Europe, Africa and the Middle East in search of emerging talent with strong technical analysis skills."
+      },
+      {
+        "name": "Cristina Peroni",
+        "role": "Secretary",
+        "bio": "Cristina is Mr Georges Atangana's personal assistant. She manages all the agency's day-to-day commercial operations, bringing over 10 years of experience with sports clubs and accounting expertise."
+      },
+      {
+        "name": "Lincoln Gbenga Olagbaju",
+        "role": "Senior Web Developer",
+        "bio": "Lincoln is a multidisciplinary web developer with extensive experience in digital and print design, transcribing presentations and statistics for technical football presentations."
+      },
+      {
+        "name": "Sylvain Carretero",
+        "role": "Social Media Manager",
+        "bio": "Sylvain is an expert in social networking and image management with a Master's degree in Digital Marketing, supporting the company and its players in the digital age."
+      },
+      {
+        "name": "Stephane Ligui",
+        "role": "Scout",
+        "bio": "Stephane is passionate about football and criss-crosses Europe, Africa and the Middle East in search of emerging talent, bringing strong technical analysis skills."
+      }
+    ]
+  },
+  "socialCommitment": {
+    "title": "Social Commitment",
+    "subtitle": "Franck Kessié Foundation",
+    "status": "pending-client-approved-copy",
+    "description": "Dedicated section for the Franck Kessié Foundation and Ambition Group's social commitment initiatives (final approved copy to be provided by the rights holders before production launch)."
+  }
+}

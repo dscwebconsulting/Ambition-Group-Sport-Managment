@@ -24,7 +24,7 @@ Progetto per il nuovo sito web di Ambition Group Sport Management, concepito com
 
 ## Stato del codice
 
-Il repository contiene per ora il brief e la documentazione di progetto. Lo stack applicativo non è ancora stato scelto; lo scaffold e le dipendenze verranno aggiunti dopo la decisione tecnica condivisa.
+Il repository contiene il brief, i documenti e un primo scaffold locale della demo. Lo scaffold non rappresenta una demo completa da presentare: contenuti e copertura IT/EN/FR devono ancora essere completati. La proposta in `stack.md` non è una decisione definitiva sul framework; l’architettura va discussa dopo aver chiarito i vincoli del backend esistente.
 
 ## Riservatezza
 

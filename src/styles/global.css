@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800.css";
+
+:root {
+  --ag-navy: #07132c;
+  --ag-navy-mid: #0e224d;
+  --ag-royal: #1a3f8b;
+  --ag-red: #c81e2b;
+  --ag-red-bright: #e32636;
+  --ag-paper: #f6f2e8;
+  --ag-paper-edge: #e5decb;
+  --ag-ink: #0f172a;
+  --ag-muted: #475569;
+  --ag-border: #cfc6b2;
+  --ag-gold: #c69638;
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans Variable", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: #f8fafc;
+  background-color: #050b18;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(200, 30, 43, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 80%, rgba(26, 63, 139, 0.28), transparent 48%),
+    linear-gradient(160deg, #050b18 0%, #091632 55%, #040914 100%);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* 3D Album Stage */
+.album-stage {
+  perspective: 2200px;
+}
+
+.album-cover-surface {
+  background:
+    radial-gradient(circle at 75% 20%, rgba(200, 30, 43, 0.22), transparent 50%),
+    linear-gradient(135deg, #0b1b3e 0%, #071229 60%, #050d1e 100%);
+  box-shadow:
+    0 35px 80px -20px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 18px 0 36px -16px rgba(0, 0, 0, 0.65);
+}
+
+/* Book Spine & Double-Page Spread */
+.album-spread {
+  background: var(--ag-paper);
+  color: var(--ag-ink);
+  box-shadow:
+    0 35px 90px -20px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 0 -4px #d7ceb9,
+    0 18px 0 -8px #bfb59d;
+}
+
+.album-spine-shadow {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(7, 19, 44, 0.06) 35%,
+    rgba(7, 19, 44, 0.22) 50%,
+    rgba(7, 19, 44, 0.06) 65%,
+    transparent 100%
+  );
+}
+
+.album-stitch-x {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ag-border) 0,
+    var(--ag-border) 8px,
+    transparent 8px,
+    transparent 14px
+  );
+  height: 2px;
+}
+
+/* 3D Page Turn Overlay Leaves */
+.page-turn-overlay {
+  perspective: 2400px;
+  pointer-events: none;
+}
+
+.turn-leaf {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  background: linear-gradient(90deg, #e7e0ce 0%, #f7f4ec 14%, #f4efe3 100%);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
+}
+
+.turn-leaf--cover {
+  background: linear-gradient(135deg, #0b1b3e 0%, #071229 100%);
+  border-right: 4px solid var(--ag-red);
+}
+
+/* Interactive 3D Sticker Card + Dynamic Foil Sheen */
+.sticker-scene {
+  perspective: 1100px;
+}
+
+.sticker-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticker-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticker-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.sticker-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sticker-back {
+  transform: rotateY(180deg);
+}
+
+.sticker-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.12) 28%,
+    transparent 65%
+  );
+  mix-blend-mode: overlay;
+}
+
+.sticker-scene:hover .sticker-sheen {
+  opacity: 1;
+}
+
+.sticker-sheen--gold {
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 224, 130, 0.65) 0%,
+    rgba(198, 150, 56, 0.25) 35%,
+    transparent 70%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-tilt,
+  .sticker-card {
+    transition: opacity 0.2s ease;
+    transform: none !important;
+  }
+
+  .sticker-back {
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sticker-card.is-flipped .sticker-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sticker-card.is-flipped .sticker-back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sticker-sheen {
+    display: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--ag-red-bright);
+  outline-offset: 3px;
+}

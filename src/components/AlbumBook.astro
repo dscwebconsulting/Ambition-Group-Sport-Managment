@@ -1,0 +1,636 @@
+---
+import { Image } from 'astro:assets';
+import PlayerSticker from './PlayerSticker.astro';
+import { siteContent } from '../data/content';
+import { brandImages, serviceImages, editorialImages } from '../data/images';
+
+export type SectionId = 'cover' | 'players' | 'our-story' | 'about' | 'social-commitment';
+
+interface Props {
+  initialSection: SectionId;
+}
+
+const { initialSection } = Astro.props;
+const { brand, playersSection, ourStory, about, socialCommitment } = siteContent;
+const players = playersSection.players;
+const specialPlayers = players.filter((p) => p.special);
+const markets = ['Italy', 'United Arab Emirates', 'Qatar', 'China', 'India', 'Russia', 'United States'];
+const clubs = Array.from(new Set(players.map((p) => p.club)));
+
+const sectionsNav = [
+  { id: 'cover' as SectionId, href: '/', code: '00', label: 'Cover' },
+  { id: 'players' as SectionId, href: '/players', code: '01', label: 'Players' },
+  { id: 'our-story' as SectionId, href: '/our-story', code: '02', label: 'Our Story' },
+  { id: 'about' as SectionId, href: '/about', code: '03', label: 'About' },
+  { id: 'social-commitment' as SectionId, href: '/social-commitment', code: '04', label: 'Social Commitment' },
+];
+---
+
+<div id="album-app" data-initial-section={initialSection} class="relative flex min-h-dvh flex-col">
+  <!-- Floating Album Top Bar (Index + Language Switcher always 1 tap away) -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#050b18]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a
+        href="/"
+        data-album-link="cover"
+        class="group flex items-center gap-2.5 rounded-md"
+        aria-label="Return to Album Cover"
+      >
+        <div class="flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-[var(--ag-navy-mid)] p-1 transition-transform group-hover:scale-105">
+          <Image src={brandImages.logoMain} alt="AG Sport" width={56} height={56} class="h-full w-full object-contain" />
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-display block text-sm font-bold tracking-[0.16em] text-white uppercase">
+            Ambition Group
+          </span>
+          <span id="topbar-chapter-label" class="block text-[11px] font-semibold tracking-wider text-white/60 uppercase">
+            {sectionsNav.find((s) => s.id === initialSection)?.code} · {sectionsNav.find((s) => s.id === initialSection)?.label}
+          </span>
+        </div>
+      </a>
+
+      <!-- Quick Section Tabs (Desktop) -->
+      <nav aria-label="Album chapters" class="hidden items-center gap-1 lg:flex">
+        {
+          sectionsNav.map((item) => (
+            <a
+              href={item.href}
+              data-album-link={item.id}
+              aria-current={initialSection === item.id ? 'page' : undefined}
+              class:list={[
+                'album-nav-pill rounded-md px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors',
+                initialSection === item.id
+                  ? 'bg-[var(--ag-red)] text-white'
+                  : 'text-white/75 hover:bg-white/10 hover:text-white',
+              ]}
+            >
+              <span class="mr-1 opacity-70">{item.code}</span>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Language switcher (EN active, IT/FR placeholder) -->
+        <div
+          class="flex items-center rounded-md border border-white/15 bg-white/5 p-0.5 text-xs font-bold"
+          role="group"
+          aria-label="Language selector"
+        >
+          <span class="rounded bg-[var(--ag-red)] px-2 py-1 text-white" aria-current="true">EN</span>
+          <button type="button" data-lang-placeholder="IT" class="rounded px-2 py-1 text-white/70 hover:text-white">
+            IT
+          </button>
+          <button type="button" data-lang-placeholder="FR" class="rounded px-2 py-1 text-white/70 hover:text-white">
+            FR
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="open-index-btn"
+          class="rounded-md border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold tracking-wider text-white uppercase transition-colors hover:bg-[var(--ag-red)] hover:border-[var(--ag-red)]"
+          aria-haspopup="dialog"
+          aria-controls="album-index-dialog"
+        >
+          Index
+        </button>
+      </div>
+    </div>
+    <div
+      id="lang-toast"
+      role="status"
+      aria-live="polite"
+      class="hidden border-t border-white/10 bg-[var(--ag-red)] px-4 py-1.5 text-center text-xs font-semibold text-white"
+    />
+  </header>
+
+  <!-- Main 3D Album Stage -->
+  <main class="album-stage relative mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-3 py-6 sm:px-6 sm:py-10">
+    <!-- 3D Page Turn Overlay (animated by GSAP during section turns) -->
+    <div id="page-turn-overlay" class="page-turn-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8" aria-hidden="true">
+      <div class="relative h-[min(82dvh,760px)] w-full max-w-6xl">
+        <div class="turn-leaf turn-leaf--cover absolute inset-y-0 right-0 w-full rounded-r-2xl lg:w-1/2" data-turn-leaf="1" />
+        <div class="turn-leaf absolute inset-y-0 right-0 w-full rounded-r-2xl border-l border-[var(--ag-border)] lg:w-1/2" data-turn-leaf="2" />
+        <div class="turn-leaf absolute inset-y-0 right-0 w-full rounded-r-2xl border-l border-[var(--ag-border)] lg:w-1/2" data-turn-leaf="3" />
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 00: HARDCOVER ==================== -->
+    <section
+      data-section="cover"
+      class:list={['w-full', initialSection !== 'cover' && 'hidden']}
+      aria-label="Album Cover"
+    >
+      <div class="album-cover-surface relative mx-auto max-w-5xl overflow-hidden rounded-2xl border-2 border-white/15 p-6 sm:p-10 lg:p-14">
+        <div class="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/60 to-transparent" aria-hidden="true" />
+        <div class="absolute inset-x-0 top-0 h-1.5 bg-[var(--ag-red)]" aria-hidden="true" />
+
+        <div class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold tracking-[0.2em] text-white/90 uppercase">
+              <span class="h-2 w-2 rounded-full bg-[var(--ag-red-bright)]" />
+              Collector's Digital Album · EN Edition
+            </div>
+
+            <h1 class="font-display mt-5 text-5xl leading-[0.92] font-extrabold tracking-tight text-white uppercase sm:text-6xl lg:text-7xl">
+              {brand.name}
+            </h1>
+
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+              “{brand.slogan}”
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              {
+                brand.values.map((v) => (
+                  <span class="rounded border border-white/20 bg-white/5 px-3 py-1 text-xs font-bold tracking-[0.16em] text-white/90 uppercase">
+                    {v}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Interactive Crest / 3D Badge -->
+          <div class="sticker-scene flex justify-center">
+            <div class="sticker-tilt flex flex-col items-center rounded-2xl border border-white/15 bg-white/5 p-6 text-center backdrop-blur-xs" data-sticker-tilt>
+              <Image
+                src={brandImages.logoMain}
+                alt="Ambition Group Official Crest"
+                width={200}
+                height={200}
+                class="h-36 w-36 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.6)] sm:h-44 sm:w-44"
+                loading="eager"
+              />
+              <div class="album-stitch-x my-4 w-48 opacity-30" />
+              <span class="font-display text-sm font-bold tracking-[0.2em] text-white/75 uppercase">
+                Italy · UAE · International
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clickable Sections directly on Cover -->
+        <div class="mt-10 border-t border-white/15 pt-8">
+          <p class="mb-4 text-xs font-bold tracking-[0.18em] text-white/65 uppercase">
+            Select a chapter to turn the pages
+          </p>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              sectionsNav
+                .filter((s) => s.id !== 'cover')
+                .map((s) => (
+                  <a
+                    href={s.href}
+                    data-album-link={s.id}
+                    class="group flex flex-col justify-between rounded-xl border border-white/20 bg-white/5 p-4 transition-all hover:-translate-y-1 hover:border-[var(--ag-red)] hover:bg-[var(--ag-red)]/15"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="font-display text-2xl font-extrabold text-[var(--ag-red-bright)]">{s.code}</span>
+                      <span class="text-xs font-bold tracking-wider text-white/60 uppercase transition-transform group-hover:translate-x-1 group-hover:text-white">
+                        Turn Page →
+                      </span>
+                    </div>
+                    <span class="font-display mt-3 text-2xl font-extrabold tracking-wide text-white uppercase">
+                      {s.label}
+                    </span>
+                  </a>
+                ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPEN ALBUM SPREADS (SECTIONS 01–04) ==================== -->
+    <div
+      id="album-spread-shell"
+      class:list={['album-spread relative w-full overflow-hidden rounded-2xl border-2 border-[var(--ag-navy)]', initialSection === 'cover' && 'hidden']}
+    >
+      <!-- Central Spine Shadow on Desktop -->
+      <div class="album-spine-shadow pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-12 -translate-x-1/2 lg:block" aria-hidden="true" />
+
+      <!-- ===== SECTION 01: PLAYERS ===== -->
+      <section data-section="players" class:list={['p-5 sm:p-8 lg:p-10', initialSection !== 'players' && 'hidden']}>
+        <div class="flex flex-col justify-between gap-4 border-b-2 border-[var(--ag-navy)] pb-5 md:flex-row md:items-end">
+          <div>
+            <span class="text-xs font-bold tracking-[0.18em] text-[var(--ag-red)] uppercase">Chapter 01 · Official Roster</span>
+            <h1 class="font-display mt-1 text-4xl font-extrabold tracking-wide text-[var(--ag-navy)] uppercase sm:text-5xl">
+              Players Album
+            </h1>
+            <p class="mt-1 max-w-2xl text-sm text-[var(--ag-muted)]">{playersSection.intro}</p>
+          </div>
+
+          <!-- Subsections inside Players -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Players subsections">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-subtab="players:all"
+              class="rounded-md bg-[var(--ag-navy)] px-3 py-1.5 text-xs font-bold tracking-wider text-white uppercase"
+            >
+              All Stickers ({players.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-subtab="players:special"
+              class="rounded-md border border-[var(--ag-navy)]/30 bg-white px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--ag-navy)] uppercase hover:border-[var(--ag-gold)]"
+            >
+              Special Edition ({specialPlayers.length})
+            </button>
+            <a
+              href={playersSection.newsLinkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md bg-[var(--ag-red)] px-3 py-1.5 text-xs font-bold tracking-wider text-white uppercase hover:bg-[#9b1621]"
+            >
+              News: IG Stories ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Subsection: All Stickers -->
+        <div data-subpanel="players:all" class="mt-7">
+          <!-- Mobile: 1 page at a time -->
+          <div class="md:hidden">
+            <div class="mb-3 flex items-center justify-between">
+              <span class="text-xs font-bold tracking-wider text-[var(--ag-navy)] uppercase" id="mobile-slide-counter">
+                Sticker 1 of {players.length}
+              </span>
+              <div class="flex gap-2">
+                <button type="button" id="players-prev" class="rounded border border-[var(--ag-navy)] bg-white px-3 py-1 text-xs font-bold text-[var(--ag-navy)] uppercase">
+                  ← Prev
+                </button>
+                <button type="button" id="players-next" class="rounded bg-[var(--ag-navy)] px-3 py-1 text-xs font-bold text-white uppercase">
+                  Next →
+                </button>
+              </div>
+            </div>
+            <div class="overflow-hidden" id="players-embla">
+              <div class="flex">
+                {
+                  players.map((player, idx) => (
+                    <div class="min-w-0 flex-[0_0_100%] pr-2">
+                      <PlayerSticker player={player} number={String(idx + 1).padStart(2, '0')} />
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop: 4-column Album Spread -->
+          <div class="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-4">
+            {
+              players.map((player, idx) => (
+                <div data-sub-item>
+                  <PlayerSticker player={player} number={String(idx + 1).padStart(2, '0')} />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Subsection: Special Edition -->
+        <div data-subpanel="players:special" class="mt-7 hidden">
+          <div class="grid gap-6 lg:grid-cols-[340px_1fr] lg:items-center">
+            {
+              specialPlayers.map((player) => (
+                <div data-sub-item>
+                  <PlayerSticker player={player} number="01" />
+                </div>
+              ))
+            }
+            <div data-sub-item class="rounded-xl border-2 border-[var(--ag-gold)] bg-white p-6 shadow-sm">
+              <div class="grid gap-5 sm:grid-cols-[1fr_180px] sm:items-center">
+                <div>
+                  <span class="rounded bg-[var(--ag-gold)] px-2.5 py-0.5 text-[11px] font-extrabold tracking-widest text-white uppercase">
+                    Special Milestone Sticker
+                  </span>
+                  <h2 class="font-display mt-3 text-3xl font-extrabold text-[var(--ag-navy)] uppercase">
+                    Franck Kessié — CAN 2023 Champion
+                  </h2>
+                  <p class="mt-2 text-sm leading-relaxed text-[var(--ag-muted)]">
+                    Ambition Group celebrates Franck Kessié's African Cup of Nations victory with Côte d'Ivoire — a defining milestone of leadership, resilience and collective spirit.
+                  </p>
+                </div>
+                <div class="overflow-hidden rounded-lg border border-[var(--ag-gold)]/50">
+                  <Image
+                    src={editorialImages.can2023Photo}
+                    alt="Franck Kessié CAN 2023 Champion"
+                    width={360}
+                    height={460}
+                    class="h-48 w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 02: OUR STORY (GEORGE ATANGANA) ===== -->
+      <section data-section="our-story" class:list={['p-5 sm:p-8 lg:p-10', initialSection !== 'our-story' && 'hidden']}>
+        <div class="border-b-2 border-[var(--ag-navy)] pb-5">
+          <span class="text-xs font-bold tracking-[0.18em] text-[var(--ag-red)] uppercase">Chapter 02 · Founder's Journey</span>
+          <h1 class="font-display mt-1 text-4xl font-extrabold tracking-wide text-[var(--ag-navy)] uppercase sm:text-5xl">
+            Our Story — {ourStory.subject}
+          </h1>
+          <p class="mt-1 max-w-2xl text-sm text-[var(--ag-muted)]">
+            Select a chapter milestone below to step into each phase of George Atangana's career.
+          </p>
+        </div>
+
+        <div class="mt-7 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <!-- Left Page: Chapter Selector -->
+          <div class="space-y-3" role="tablist" aria-label="Our Story chapters">
+            {
+              ourStory.milestones.map((m, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  data-subtab={`story:${idx}`}
+                  class:list={[
+                    'w-full rounded-xl border-2 p-4 text-left transition-all',
+                    idx === 0
+                      ? 'border-[var(--ag-navy)] bg-[var(--ag-navy)] text-white shadow-md'
+                      : 'border-[var(--ag-border)] bg-white text-[var(--ag-navy)] hover:border-[var(--ag-red)]',
+                  ]}
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="font-display text-2xl font-extrabold text-[var(--ag-red)]">{m.year}</span>
+                    <span class="text-[11px] font-bold tracking-wider uppercase opacity-75">Chapter 0{idx + 1} →</span>
+                  </div>
+                  <p class="font-display mt-1 text-xl font-bold uppercase">{m.title}</p>
+                </button>
+              ))
+            }
+          </div>
+
+          <!-- Right Page: Immersive Chapter Detail -->
+          <div class="flex items-center">
+            {
+              ourStory.milestones.map((m, idx) => (
+                <article
+                  data-subpanel={`story:${idx}`}
+                  class:list={[
+                    'w-full rounded-2xl border-2 border-[var(--ag-navy)] bg-white p-6 shadow-md sm:p-10',
+                    idx !== 0 && 'hidden',
+                  ]}
+                >
+                  <span class="font-display text-6xl leading-none font-extrabold text-[var(--ag-red)] sm:text-7xl" data-sub-item>
+                    {m.year}
+                  </span>
+                  <h2 class="font-display mt-4 text-3xl font-extrabold text-[var(--ag-navy)] uppercase sm:text-4xl" data-sub-item>
+                    {m.title}
+                  </h2>
+                  <div class="album-stitch-x my-5" />
+                  <p class="text-base leading-relaxed text-[var(--ag-muted)] sm:text-lg" data-sub-item>
+                    {m.description}
+                  </p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 03: ABOUT (AGENCY) ===== -->
+      <section data-section="about" class:list={['p-5 sm:p-8 lg:p-10', initialSection !== 'about' && 'hidden']}>
+        <div class="flex flex-col justify-between gap-4 border-b-2 border-[var(--ag-navy)] pb-5 lg:flex-row lg:items-end">
+          <div>
+            <span class="text-xs font-bold tracking-[0.18em] text-[var(--ag-red)] uppercase">Chapter 03 · Agency Profile</span>
+            <h1 class="font-display mt-1 text-4xl font-extrabold tracking-wide text-[var(--ag-navy)] uppercase sm:text-5xl">
+              About Ambition Group
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="About subsections">
+            {[
+              { id: 'about:services', label: 'Services & Method' },
+              { id: 'about:milestones', label: 'Milestones' },
+              { id: 'about:markets', label: 'Markets & Clubs' },
+              { id: 'about:staff', label: `Staff (${about.staff.length})` },
+              { id: 'about:contact', label: 'Contact' },
+            ].map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-subtab={tab.id}
+                class:list={[
+                  'rounded-md px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors',
+                  idx === 0
+                    ? 'bg-[var(--ag-navy)] text-white'
+                    : 'border border-[var(--ag-navy)]/30 bg-white text-[var(--ag-navy)] hover:border-[var(--ag-red)]',
+                ]}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Subpanel: Services (Continuous Package) -->
+        <div data-subpanel="about:services" class="mt-7">
+          <p class="max-w-3xl text-base text-[var(--ag-muted)]" data-sub-item>{about.intro}</p>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            {
+              about.services.map((s, idx) => {
+                const sImg = serviceImages[s.id];
+                return (
+                  <article data-sub-item class="overflow-hidden rounded-xl border border-[var(--ag-border)] bg-white shadow-sm">
+                    {sImg && (
+                      <div class="h-36 w-full overflow-hidden border-b border-[var(--ag-border)] bg-[var(--ag-navy)]">
+                        <Image
+                          src={sImg}
+                          alt={s.title}
+                          width={640}
+                          height={280}
+                          class="h-full w-full object-cover"
+                        />
+                      </div>
+                    )}
+                    <div class="p-5">
+                      <div class="flex items-center justify-between">
+                        <span class="font-display text-2xl font-extrabold text-[var(--ag-red)]">0{idx + 1}</span>
+                        <span class="text-[11px] font-bold tracking-wider text-[var(--ag-muted)] uppercase">{s.subtitle}</span>
+                      </div>
+                      <h2 class="font-display mt-2 text-2xl font-extrabold text-[var(--ag-navy)] uppercase">{s.title}</h2>
+                      <p class="mt-2 text-sm leading-relaxed text-[var(--ag-muted)]">{s.description}</p>
+                    </div>
+                  </article>
+                );
+              })
+            }
+          </div>
+        </div>
+
+        <!-- Subpanel: Agency Milestones -->
+        <div data-subpanel="about:milestones" class="mt-7 hidden">
+          <div class="grid gap-5 md:grid-cols-3">
+            {
+              about.agencyMilestones.map((m) => (
+                <div data-sub-item class="rounded-xl border-2 border-[var(--ag-navy)] bg-[var(--ag-navy)] p-6 text-white">
+                  <span class="font-display text-3xl font-extrabold text-[var(--ag-red-bright)]">{m.year}</span>
+                  <h2 class="font-display mt-2 text-2xl font-bold uppercase">{m.title}</h2>
+                  <p class="mt-2 text-sm leading-relaxed text-white/80">{m.description}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Subpanel: Markets & Clubs -->
+        <div data-subpanel="about:markets" class="mt-7 hidden">
+          <div class="grid gap-6 md:grid-cols-2">
+            <div data-sub-item class="rounded-xl border border-[var(--ag-border)] bg-white p-6">
+              <h2 class="font-display text-2xl font-extrabold text-[var(--ag-navy)] uppercase">Key International Markets</h2>
+              <div class="mt-4 flex flex-wrap gap-2">
+                {markets.map((m) => <span class="rounded bg-[var(--ag-navy)] px-3 py-1 text-xs font-bold text-white uppercase">{m}</span>)}
+              </div>
+            </div>
+            <div data-sub-item class="rounded-xl border border-[var(--ag-border)] bg-white p-6">
+              <h2 class="font-display text-2xl font-extrabold text-[var(--ag-navy)] uppercase">Published Roster Clubs</h2>
+              <div class="mt-4 flex flex-wrap gap-2">
+                {clubs.map((c) => <span class="rounded border border-[var(--ag-border)] bg-[var(--ag-paper)] px-3 py-1 text-xs font-semibold text-[var(--ag-ink)]">{c}</span>)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subpanel: Staff -->
+        <div data-subpanel="about:staff" class="mt-7 hidden">
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              about.staff.map((member) => {
+                const isSylvain = member.name.toLowerCase().includes('sylvain');
+                const initials = member.name
+                  .split(' ')
+                  .map((p) => p[0])
+                  .slice(0, 2)
+                  .join('');
+                return (
+                  <article data-sub-item class="flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--ag-border)] bg-white shadow-sm">
+                    <div>
+                      <div class="h-44 w-full overflow-hidden border-b border-[var(--ag-border)] bg-[var(--ag-navy)]">
+                        {isSylvain ? (
+                          <Image
+                            src={editorialImages.sylvainPhoto}
+                            alt={member.name}
+                            width={400}
+                            height={360}
+                            class="h-full w-full object-cover object-top"
+                          />
+                        ) : (
+                          <div class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[var(--ag-navy)] to-[#15316b] text-white">
+                            <span class="font-display text-4xl font-extrabold tracking-widest text-white/90">{initials}</span>
+                            <span class="mt-1 text-[10px] font-bold tracking-[0.2em] text-white/50 uppercase">AG Team</span>
+                          </div>
+                        )}
+                      </div>
+                      <div class="p-4">
+                        <p class="text-[11px] font-bold tracking-wider text-[var(--ag-red)] uppercase">{member.role}</p>
+                        <h2 class="font-display mt-1 text-2xl font-extrabold text-[var(--ag-navy)] uppercase">{member.name}</h2>
+                        <p class="mt-2 text-xs leading-relaxed text-[var(--ag-muted)]">{member.bio}</p>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })
+            }
+          </div>
+        </div>
+
+        <!-- Subpanel: Contact -->
+        <div data-subpanel="about:contact" class="mt-7 hidden">
+          <div data-sub-item class="grid gap-8 rounded-xl border-2 border-[var(--ag-navy)] bg-white p-6 md:grid-cols-2">
+            <div>
+              <h2 class="font-display text-3xl font-extrabold text-[var(--ag-navy)] uppercase">Direct Contact</h2>
+              <p class="mt-2 text-sm text-[var(--ag-muted)]">
+                Email: <a href={`mailto:${brand.email}`} class="font-bold text-[var(--ag-red)] underline">{brand.email}</a>
+              </p>
+              <p class="mt-2 text-sm text-[var(--ag-muted)]">{brand.legal.companyName}</p>
+              <p class="mt-1 text-xs text-[var(--ag-muted)]">{brand.legal.address} · VAT {brand.legal.vatNumber}</p>
+              <div class="mt-4 flex gap-4 text-xs font-bold uppercase">
+                <a href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--ag-navy)] underline">Instagram ↗</a>
+                <a href={brand.linkedinUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--ag-navy)] underline">LinkedIn ↗</a>
+              </div>
+            </div>
+            <form id="demo-contact-form" class="space-y-3">
+              <input type="text" required placeholder="Name *" aria-label="Name" class="w-full rounded-lg border border-[var(--ag-border)] bg-[var(--ag-paper)] px-3 py-2 text-sm" />
+              <input type="email" required placeholder="Email *" aria-label="Email" class="w-full rounded-lg border border-[var(--ag-border)] bg-[var(--ag-paper)] px-3 py-2 text-sm" />
+              <textarea rows={3} required placeholder="Message *" aria-label="Message" class="w-full rounded-lg border border-[var(--ag-border)] bg-[var(--ag-paper)] px-3 py-2 text-sm" />
+              <button type="submit" class="rounded-lg bg-[var(--ag-navy)] px-5 py-2 text-xs font-bold text-white uppercase hover:bg-[var(--ag-red)]">
+                Send (Demo Preview)
+              </button>
+              <p id="contact-form-status" role="status" aria-live="polite" class="hidden text-xs font-semibold text-[var(--ag-navy)]" />
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 04: SOCIAL COMMITMENT ===== -->
+      <section data-section="social-commitment" class:list={['p-5 sm:p-8 lg:p-10', initialSection !== 'social-commitment' && 'hidden']}>
+        <div class="border-b-2 border-[var(--ag-navy)] pb-5">
+          <span class="text-xs font-bold tracking-[0.18em] text-[var(--ag-red)] uppercase">Chapter 04 · Community &amp; Responsibility</span>
+          <h1 class="font-display mt-1 text-4xl font-extrabold tracking-wide text-[var(--ag-navy)] uppercase sm:text-5xl">
+            {socialCommitment.title}
+          </h1>
+        </div>
+
+        <div class="mt-8 rounded-2xl border-2 border-[var(--ag-navy)] bg-white p-6 shadow-sm sm:p-10">
+          <span class="inline-block rounded bg-[var(--ag-red)] px-3 py-1 text-xs font-bold tracking-wider text-white uppercase">
+            {socialCommitment.subtitle}
+          </span>
+          <h2 class="font-display mt-4 text-3xl font-extrabold text-[var(--ag-navy)] uppercase">
+            Supporting Beyond the Pitch
+          </h2>
+          <p class="mt-3 max-w-3xl text-base leading-relaxed text-[var(--ag-muted)]">
+            {socialCommitment.description}
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Album Index Dialog (1-tap access from anywhere) -->
+  <dialog
+    id="album-index-dialog"
+    aria-labelledby="album-index-title"
+    class="m-auto w-[min(92vw,34rem)] rounded-2xl border-2 border-white/20 bg-[#081530] p-0 text-white shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-xs"
+  >
+    <div class="flex items-center justify-between border-b border-white/15 px-5 py-4">
+      <div>
+        <p class="text-[11px] font-bold tracking-[0.18em] text-white/60 uppercase">Ambition Group</p>
+        <h2 id="album-index-title" class="font-display text-2xl font-extrabold uppercase">Album Index</h2>
+      </div>
+      <button type="button" id="close-index-btn" class="rounded border border-white/25 px-3 py-1 text-xs font-bold uppercase hover:bg-[var(--ag-red)]">
+        Close
+      </button>
+    </div>
+    <nav aria-label="Album index" class="divide-y divide-white/10 p-3">
+      {
+        sectionsNav.map((item) => (
+          <a
+            href={item.href}
+            data-album-link={item.id}
+            class="flex items-center justify-between rounded-lg px-4 py-3.5 transition-colors hover:bg-white/10"
+          >
+            <div class="flex items-center gap-3">
+              <span class="font-display text-xl font-extrabold text-[var(--ag-red-bright)]">{item.code}</span>
+              <span class="text-base font-semibold">{item.label}</span>
+            </div>
+            <span class="text-xs font-bold tracking-wider text-white/60 uppercase">Turn →</span>
+          </a>
+        ))
+      }
+    </nav>
+  </dialog>
+</div>
