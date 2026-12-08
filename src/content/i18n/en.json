@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "title": "Ambition Group Sport Management — The Album",
+    "description": "International football agency. Player representation and career management, told as a collectible sticker album."
+  },
+  "slugs": {
+    "players": "players",
+    "players/album": "players/album",
+    "players/special": "players/special",
+    "story": "our-story",
+    "about": "about",
+    "about/identity": "about/identity",
+    "about/services": "about/services",
+    "about/markets": "about/markets",
+    "about/milestones": "about/milestones",
+    "about/staff": "about/staff",
+    "about/contacts": "about/contacts",
+    "social": "social-commitment"
+  },
+  "ui": {
+    "cover": "Cover",
+    "index": "Index",
+    "prev": "Previous page",
+    "next": "Next page",
+    "language": "Language",
+    "skip": "Skip to content",
+    "flip": "Tap to flip",
+    "flipBack": "Tap to turn back",
+    "tbc": "To be confirmed",
+    "placeholder": "Placeholder",
+    "demo": "Demo draft",
+    "swipe": "Swipe",
+    "page": "Page",
+    "of": "of",
+    "open": "Open",
+    "loading": "Opening the album",
+    "sound": "Sound",
+    "back": "Back to",
+    "external": "opens Instagram",
+    "motionNote": "Reduced motion is on: page turns are simplified.",
+    "tbcShort": "TBC",
+    "hint": "Drag a page, or use the arrows, to leaf through the album"
+  },
+  "hero": {
+    "kicker": "The official album",
+    "season": "Collection 2026/27",
+    "title": [
+      "Made for",
+      "excellence",
+      "and ambition"
+    ],
+    "slogan": "All together and united, let's try to make our dreams come true.",
+    "cta": "Open the album",
+    "choose": "Choose a chapter",
+    "langHint": "Choose your language"
+  },
+  "sections": {
+    "players": {
+      "title": "Players",
+      "blurb": "The collection, sticker by sticker"
+    },
+    "story": {
+      "title": "Our Story",
+      "blurb": "The career of George Atangana"
+    },
+    "about": {
+      "title": "About",
+      "blurb": "Identity, services, people"
+    },
+    "social": {
+      "title": "Social Commitment",
+      "blurb": "Fondation Franck Kessié"
+    }
+  },
+  "players": {
+    "intro": "A selective approach to quality collaboration: we favour in-depth relationships with a limited number of elite players.",
+    "lead": "Every player we represent has a sticker. Tap one and it turns over.",
+    "subs": {
+      "album": {
+        "title": "The Album",
+        "desc": "Eight stickers, front and back"
+      },
+      "special": {
+        "title": "Special cards",
+        "desc": "Milestones, with a shiny finish"
+      },
+      "news": {
+        "title": "News",
+        "desc": "Stories & Highlights on Instagram"
+      }
+    },
+    "albumTitle": "The Album",
+    "role": "Role",
+    "club": "Club",
+    "country": "Country",
+    "represented": "Represented by Ambition Group",
+    "backNote": "More details will be added by the agency.",
+    "minorNote": "Essential details only.",
+    "special": {
+      "title": "Special cards",
+      "intro": "Special cards celebrate milestones: a first-team debut, a first national-team call-up and more. They have their own page and a different finish.",
+      "pending": "Which milestones to include will be decided with the agency.",
+      "examples": [
+        "First-team debut",
+        "First national-team call-up",
+        "Trophies"
+      ],
+      "tilt": "Move the card to catch the light",
+      "cards": {
+        "can-2023": {
+          "title": "Champion of Africa",
+          "note": "CAN 2023 · Côte d'Ivoire",
+          "label": "Trophy"
+        }
+      },
+      "empty": "Next milestone"
+    }
+  },
+  "story": {
+    "title": "Our Story",
+    "subtitle": "The career of George Atangana",
+    "kicker": "Told in chapters",
+    "portrait": "Portrait to be supplied",
+    "chapters": [
+      {
+        "label": "2004",
+        "title": "FIFA agent",
+        "text": "Georges Atangana begins his career as a FIFA agent in 2004, laying the foundation for an international career management practice."
+      },
+      {
+        "label": "International rise",
+        "title": "Supporting top talents worldwide",
+        "text": "Marked by in-depth knowledge, unwavering passion and unrivalled expertise, his career contributes to the international rise of numerous players."
+      },
+      {
+        "label": "New markets",
+        "title": "Emerging football markets",
+        "text": "With a keen entrepreneurial spirit, Georges has expanded the agency's operations into emerging markets in the world of football, including the United Arab Emirates, Qatar, China, India, Russia and the United States."
+      },
+      {
+        "label": "Three languages",
+        "title": "Italian, French and English",
+        "text": "He is fluent in several languages, including Italian, French and English, which facilitates communication in a variety of international contexts."
+      }
+    ]
+  },
+  "about": {
+    "intro": "Ambition Group offers a variety of services designed to support its customers both on and off the ground, allowing each individual to focus fully on their area of expertise.",
+    "subs": {
+      "identity": {
+        "title": "Identity & method",
+        "desc": "Values and hidden details"
+      },
+      "services": {
+        "title": "Services",
+        "desc": "One package, whole career"
+      },
+      "markets": {
+        "title": "Markets & clubs",
+        "desc": "Where we work"
+      },
+      "milestones": {
+        "title": "Milestones",
+        "desc": "The agency over time"
+      },
+      "staff": {
+        "title": "Staff",
+        "desc": "The team behind the players"
+      },
+      "contacts": {
+        "title": "Contacts",
+        "desc": "Write to us"
+      }
+    },
+    "identity": {
+      "slogan": "All together and united, let's try to make our dreams come true.",
+      "valuesTitle": "Our values",
+      "values": [
+        "Proximity",
+        "Quality",
+        "Expertise",
+        "Vision"
+      ],
+      "eggsTitle": "Details hidden in the album",
+      "eggsNote": "Design proposals for this demo, to be agreed with the agency.",
+      "eggs": [
+        {
+          "title": "Red and blue stitching",
+          "text": "Like old leather balls and the laced collars of vintage shirts: the tailor-made care the agency gives each player."
+        },
+        {
+          "title": "The laces",
+          "text": "Our Story and Social Commitment open by unfolding a laced cover, like a collar being undone."
+        },
+        {
+          "title": "The monogram lining",
+          "text": "Open the cover and look at the inside: the AG monogram repeats like the lining of a jacket."
+        },
+        {
+          "title": "N° 2004",
+          "text": "The album number on the spine is the year Georges Atangana became a FIFA agent."
+        }
+      ]
+    },
+    "services": {
+      "title": "One package, from the first contract to the last match",
+      "lead": "Four areas, one team beside the player for the whole career. Not phases: everything is available from day one.",
+      "items": [
+        {
+          "title": "Athletic representation",
+          "subtitle": "Partnership for quality and proximity",
+          "text": "As an accredited intermediary with the highest authorities in world football, Ambition Group ensures that its clients get the best opportunities available, offering skilful negotiation of contracts and sponsorship, ongoing career development and, above all, human contact."
+        },
+        {
+          "title": "Career management",
+          "subtitle": "Global and strategic representation",
+          "text": "Ambition Group Sport Management manages all aspects of the representation of footballers, coaches and other athletes, finding them the best possible professional situation and skilfully negotiating their contracts."
+        },
+        {
+          "title": "Legal and financial support",
+          "subtitle": "Legal advice and comprehensive support",
+          "text": "Our team is made up of the best legal consultants in the world of football and in general. We manage all your intellectual property and image rights, contracts and sponsorship agreements, so that you can concentrate on your performance."
+        },
+        {
+          "title": "Marketing and image rights",
+          "subtitle": "Image rights strategies and partnerships",
+          "text": "Thanks to our expertise in the legal field and in the marketing of image rights, we offer advice, guidance and legal protection for our athletes' commercial contracts. AG works with international brands and sports equipment suppliers from all over the world."
+        }
+      ]
+    },
+    "markets": {
+      "title": "Markets",
+      "base": "Based in",
+      "baseList": [
+        "Italy",
+        "United Arab Emirates"
+      ],
+      "expansion": "Operations expanded into",
+      "list": [
+        "United Arab Emirates",
+        "Qatar",
+        "China",
+        "India",
+        "Russia",
+        "United States"
+      ],
+      "clubsTitle": "Our players' clubs",
+      "clubsNote": "Club names are shown for information only and do not imply any partnership."
+    },
+    "milestones": {
+      "title": "Milestones",
+      "subtitle": "The agency as a whole",
+      "items": [
+        {
+          "year": "2009",
+          "title": "Agency foundation",
+          "text": "Ambition Group Sport Management is founded (year reported on the official LinkedIn profile), with its headquarters in Italy."
+        },
+        {
+          "year": "2017",
+          "title": "Scouting network growth",
+          "text": "The talent identification department grows: Armel Kessie joins the Ambition Group team after working with football clubs since 2015."
+        },
+        {
+          "year": "2023–26",
+          "title": "International presence",
+          "text": "Operating between Italy and the UAE, celebrating milestones such as Franck Kessié's CAN 2023 title and emerging talents such as Tian Varmaz Plava."
+        }
+      ]
+    },
+    "staff": {
+      "title": "Staff",
+      "photo": "Photo to be supplied",
+      "people": {
+        "georges-atangana": {
+          "role": "Founder & CEO",
+          "bio": "Founded by Georges, a FIFA agent since 2004, Ambition Group Sport Management has established itself as a leading agency in the international market, specialising in the career management of footballers worldwide."
+        },
+        "armel-kessie": {
+          "role": "Head of Talent Identification",
+          "bio": "Armel Kessie is an innovative and passionate footballer who has been following the game since childhood. In 2015 he began working with several football clubs and in 2017 he joined the Ambition Group team."
+        },
+        "faisal-ondobo": {
+          "role": "Head of Talent Identification",
+          "bio": "Faisal is passionate about football and has a wealth of experience in discovering young talent, specialising in often overlooked and underrated leagues and regions, including AFCON categories from U16 to Seniors."
+        },
+        "abdel-bedi": {
+          "role": "Scout",
+          "bio": "Abdel combines work and passion on a daily basis to develop AG Sport, criss-crossing Europe, Africa and the Middle East in search of emerging talent with strong technical analysis skills."
+        },
+        "stephane-ligui": {
+          "role": "Scout",
+          "bio": "Stephane is passionate about football and criss-crosses Europe, Africa and the Middle East in search of emerging talent, bringing strong technical analysis skills."
+        },
+        "cristina-peroni": {
+          "role": "Secretary",
+          "bio": "Cristina is Mr Georges Atangana's personal assistant. She manages all the agency's day-to-day commercial operations, bringing over 10 years of experience with sports clubs and accounting expertise."
+        },
+        "lincoln-olagbaju": {
+          "role": "Senior Web Developer",
+          "bio": "Lincoln is a multidisciplinary web developer with extensive experience in digital and print design, transcribing presentations and statistics for technical football presentations."
+        },
+        "sylvain-carretero": {
+          "role": "Social Media Manager",
+          "bio": "Sylvain is an expert in social networking and image management with a Master's degree in Digital Marketing, supporting the company and its players in the digital age."
+        }
+      }
+    },
+    "contacts": {
+      "title": "Contacts",
+      "lead": "Players, families, clubs: write to us.",
+      "email": "Email",
+      "address": "Registered office",
+      "follow": "Follow us",
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "message": "Message",
+        "consent": "I have read the privacy notice and agree to be contacted.",
+        "send": "Send message",
+        "demo": "Demo: the form does not send anything yet.",
+        "thanks": "Demo only: nothing was sent."
+      },
+      "legal": "Ambition Group Sport Management S.R.L. · VAT 03333821209",
+      "privacy": "Privacy & cookies (to be drafted with legal counsel)"
+    }
+  },
+  "social": {
+    "title": "Social Commitment",
+    "subtitle": "Fondation Franck Kessié",
+    "text": "A section dedicated to the Franck Kessié Foundation and to Ambition Group's social commitment.",
+    "pending": "Texts and images will be published here once approved in writing by Franck Kessié and the foundation.",
+    "slots": [
+      "Approved photo",
+      "Approved text",
+      "Projects"
+    ]
+  }
+}

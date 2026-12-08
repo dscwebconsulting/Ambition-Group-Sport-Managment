@@ -1,0 +1,10 @@
+[
+  { "id": "franck-kessie", "name": "Franck Kessié", "club": "Atalanta BC", "image": "franck-kessie.webp", "country": "CI", "role": null, "published": true, "special": "can-2023" },
+  { "id": "kouame-autonne", "name": "Kouamé Autonne", "club": "United Football Club", "image": "kouame-autonne.webp", "country": null, "role": null, "published": true },
+  { "id": "jonathan-ngock-italeng", "name": "Jonathan Ngock Italeng", "club": "FC Südtirol", "image": "jonathan-ngock-italeng.webp", "country": null, "role": null, "published": true },
+  { "id": "tian-varmaz-plava", "name": "Tian Varmaz Plava", "club": "NK Maribor U19", "image": "tian-varmaz-plava.webp", "country": null, "role": null, "published": true, "minor": true },
+  { "id": "lenny-sylla", "name": "Lenny Sylla", "club": "Stade de Reims", "image": "lenny-sylla.webp", "country": null, "role": null, "published": true },
+  { "id": "bradley-tshiteya", "name": "Bradley Tshiteya", "club": "RAAL La Louvière", "image": "bradley-tshiteya.webp", "country": null, "role": null, "published": true },
+  { "id": "kone-samba", "name": "Koné Samba", "club": "Yverdon-Sport FC", "image": "kone-samba.webp", "country": null, "role": null, "published": true },
+  { "id": "mamadou-kone", "name": "Mamadou Koné", "club": "FC Lorient", "image": "mamadou-kone.webp", "country": null, "role": null, "published": true }
+]

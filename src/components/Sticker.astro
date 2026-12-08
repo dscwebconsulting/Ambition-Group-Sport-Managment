@@ -1,0 +1,31 @@
+---
+import Flag from './Flag.astro';
+import { IMG_BASE, countryName, type Dict, type Lang, type Player } from '../content';
+interface Props { p: Player; t: Dict; lang: Lang }
+const { p, t, lang } = Astro.props;
+const num = String(p.number).padStart(2, '0');
+---
+<button class="sticker" type="button" data-flip aria-pressed="false" aria-label={`${p.name}. ${t.ui.flip}`} data-label-front={`${p.name}. ${t.ui.flip}`} data-label-back={`${p.name}. ${t.ui.flipBack}`}>
+  <span class="sticker__in">
+    <span class="sticker__face sticker__front">
+      <span class="sticker__photo"><img src={`${IMG_BASE}${p.image}`} alt="" width="560" height="560" decoding="async" /></span>
+      <span class="sticker__num">{num}</span>
+      <Flag code={p.country} label={`${t.players.country}: ${t.ui.tbc}`} />
+      <span class="sticker__plate">
+        <span class="sticker__name">{p.name}</span>
+        <span class="sticker__meta"><span class="sticker__club">{p.club}</span><span class="sticker__role" title={`${t.players.role}: ${t.ui.tbc}`}><span class="sr">{t.players.role}: {t.ui.tbc}</span><span aria-hidden="true">{t.ui.tbcShort}</span></span></span>
+      </span>
+    </span>
+    <span class="sticker__face sticker__back" data-nopaint>
+      <span class="sticker__backnum">N° {num}</span>
+      <span class="sticker__backname">{p.name}</span>
+      <span class="sticker__rows">
+        <span><i>{t.players.club}</i><b>{p.club}</b></span>
+        <span><i>{t.players.role}</i><b class="tbc">{t.ui.tbc}</b></span>
+        <span><i>{t.players.country}</i><b class={p.country ? '' : 'tbc'}>{countryName(lang, p.country) ?? t.ui.tbc}</b></span>
+      </span>
+      <span class="sticker__note">{p.minor ? t.players.minorNote : t.players.backNote}</span>
+      <span class="sticker__sign">{t.players.represented}</span>
+    </span>
+  </span>
+</button>

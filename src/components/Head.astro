@@ -1,0 +1,7 @@
+---
+// Running head + folio shared by every album page.
+interface Props { left: string; right?: string; folio: number }
+const { left, right, folio } = Astro.props;
+---
+<div class="rh"><span>{left}</span>{right && <span>{right}</span>}</div>
+<div class="folio" aria-hidden="true">{String(folio).padStart(2, '0')}</div>

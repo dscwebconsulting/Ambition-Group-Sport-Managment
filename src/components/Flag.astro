@@ -1,0 +1,15 @@
+---
+// Simplified flags drawn with plain blocks (no external assets). Unknown nationality shows a marked placeholder.
+interface Props { code: string | null; label: string }
+const { code, label } = Astro.props;
+const bands: Record<string, { dir: 'v' | 'h'; colors: string[] }> = {
+  CI: { dir: 'v', colors: ['#f77f00', '#ffffff', '#009e60'] },
+  SI: { dir: 'h', colors: ['#ffffff', '#0057b8', '#e4002b'] },
+};
+const f = code ? bands[code] : null;
+---
+{f ? (
+  <span class={`flag flag--${f.dir}`} role="img" aria-label={code}>{f.colors.map((c) => <i style={`background-color:${c}`} />)}</span>
+) : (
+  <span class="flag flag--tbc" role="img" aria-label={label} title={label}><b>?</b></span>
+)}

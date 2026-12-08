@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/yellowtail/400.css';
+import '../styles/global.css';
+import Album from '../components/Album.astro';
+import { ARTIFACT, LANGS, VIEWS, dicts, pathFor, hashFor, hrefFor, IMG_BASE, type Lang, type ViewId } from '../content';
+
+export function getStaticPaths() {
+  if (ARTIFACT) return [{ params: { path: undefined }, props: { lang: 'en' as Lang, view: '' as ViewId | '' } }];
+  return LANGS.flatMap((lang) => (['', ...VIEWS.map((v) => v.id)] as (ViewId | '')[]).map((view) => ({
+    params: { path: pathFor(lang, view).replace(/^\/|\/$/g, '') || undefined }, props: { lang, view },
+  })));
+}
+const { lang, view } = Astro.props as { lang: Lang; view: ViewId | '' };
+const t = dicts[lang];
+const site = 'https://www.ambitiongroupsport.com';
+const routes = Object.fromEntries(LANGS.map((l) => [l, Object.fromEntries((['', ...VIEWS.map((v) => v.id)] as (ViewId | '')[]).map((v) => [v, hrefFor(l, v)]))]));
+const viewTitle = view ? ((): string => { const [s, sub] = view.split('/'); return sub ? (t as any)[s].subs[sub].title : (t.sections as any)[s].title; })() : '';
+const title = view ? `${viewTitle} — Ambition Group` : t.meta.title;
+---
+<!doctype html>
+<html lang={lang} data-lang={lang} data-view={view}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {ARTIFACT && <meta name="claude:search" content="Demo draft of a football agency website built as a 3D collectible sticker album. You open the cover, turn pages and flip player stickers across four chapters: players, story, about and social commitment. Dark stage, blue leather album with red and blue stitching, in English, Italian and French." />}
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#05070f" />
+    <meta name="robots" content="noindex" />
+    {!ARTIFACT && <link rel="canonical" href={site + pathFor(lang, view)} />}
+    {!ARTIFACT && LANGS.map((l) => <link rel="alternate" hreflang={l} href={site + pathFor(l, view)} />)}
+    <link rel="icon" href={`${IMG_BASE}logo-mark.png`} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <style is:inline>.no-anim, .no-anim * { transition: none !important; }</style>
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.ui.skip}</a>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="fx fx--vignette" aria-hidden="true"></div>
+    <div class="fx fx--flash" aria-hidden="true"></div>
+    <div class="fx fx--grain" aria-hidden="true"></div>
+    <div class="loader" aria-hidden="true"><div class="loader__in"><img src={`${IMG_BASE}logo-mark.png`} alt="" width="96" height="62" /><div class="loader__bar"><i></i></div><p class="mono">{t.ui.loading}</p></div></div>
+    {ARTIFACT ? LANGS.map((l) => <Album lang={l} hidden={l !== 'en'} />) : <Album lang={lang} />}
+    <p class="sr" aria-live="polite" data-live></p>
+    <script type="application/json" id="routes" set:html={JSON.stringify(routes)} />
+    <script>import '../scripts/app.ts';</script>
+  </body>
+</html>

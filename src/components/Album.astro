@@ -1,0 +1,328 @@
+---
+import Sticker from './Sticker.astro';
+import Head from './Head.astro';
+import { dicts, players, staff, VIEWS, SECTIONS, LANGS, hrefFor, IMG_BASE, INSTAGRAM, LINKEDIN, EMAIL, ADDRESS, type Lang, type ViewId } from '../content';
+interface Props { lang: Lang; hidden?: boolean }
+const { lang, hidden = false } = Astro.props;
+const t = dicts[lang];
+const h = (v: ViewId | '') => hrefFor(lang, v);
+const folio = (id: ViewId, side: 0 | 1) => VIEWS.findIndex((v) => v.id === id) * 2 + 2 + side;
+const brand = 'Ambition Group';
+const secNo = (s: string) => String(SECTIONS.indexOf(s as any) + 1).padStart(2, '0');
+const viewTitle = (id: ViewId): string => {
+  const [sec, sub] = id.split('/');
+  if (!sub) return (t.sections as any)[sec].title;
+  return (t as any)[sec].subs[sub === 'album' ? 'album' : sub].title;
+};
+const half = Math.ceil(players.length / 2);
+const initials = (n: string) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join('');
+const clubs = [...new Set(players.map((p) => p.club))];
+const special = players.filter((p) => p.special);
+const Arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const Home = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const Ext = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+---
+<div class="album" data-lang={lang} lang={lang} hidden={hidden} data-title={t.meta.title}>
+  <header class="bar">
+    <a class="bar__home" href={h('')} data-go="" aria-label={`${brand} — ${t.ui.cover}`}>
+      <img src={`${IMG_BASE}logo-mark.png`} alt="" width="720" height="461" />
+      <span class="bar__word"><b>Ambition Group</b><i>sport management</i></span>
+    </a>
+    <p class="bar__crumb"><a href={h('')} data-crumb-sec></a><span data-crumb-view></span></p>
+    <div class="bar__right">
+      <nav class="langs" aria-label={t.ui.language}>
+        {LANGS.map((l) => <a href={hrefFor(l, '')} data-lang-to={l} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+      </nav>
+      <button class="bar__index" type="button" data-index-open aria-haspopup="dialog"><span>{t.ui.index}</span><i aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <section class="hero" data-hero aria-label={t.ui.cover}>
+    <div class="hero__copy">
+      <p class="hero__kicker"><span class="script">{t.hero.kicker}</span><span class="mono">{t.hero.season}</span></p>
+      <h1 class="hero__title">{t.hero.title.map((line) => <span class="line"><span>{line}</span></span>)}</h1>
+      <p class="hero__slogan">{t.hero.slogan}</p>
+      <nav class="chapters" aria-label={t.hero.choose}>
+        <p class="chapters__label mono">{t.hero.choose}</p>
+        <ol>
+          {SECTIONS.map((s) => (
+            <li><a href={h(s)} data-go={s} data-tab={s}>
+              <span class="chapters__no mono">{secNo(s)}</span>
+              <span class="chapters__title">{t.sections[s].title}</span>
+              <span class="chapters__blurb">{t.sections[s].blurb}</span>
+              <span class="chapters__arrow" set:html={Arrow} />
+            </a></li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+    <button class="hero__cta" type="button" data-go="players" data-cover-hit aria-label={t.hero.cta}><span>{t.hero.cta}</span></button>
+    <p class="hero__demo mono">{t.ui.demo} · v0.2</p>
+  </section>
+
+  <main class="book" id="content">
+    <!-- 01 PLAYERS ─ opener -->
+    <article class="spread" data-view="players" data-section="players" data-kind="opener" data-href={h('players')} data-title={t.sections.players.title}>
+      <div class="page page--l page--title tone-blue"><div class="page__in">
+        <Head left={brand} folio={folio('players', 0)} />
+        <p class="bigno" aria-hidden="true">01</p>
+        <h2 class="display">{t.sections.players.title}</h2>
+        <p class="lede">{t.players.intro}</p>
+        <p class="hint mono">{t.players.lead}</p>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.sections.players.title} right={t.ui.index} folio={folio('players', 1)} />
+        <nav class="tiles tiles--3" aria-label={t.sections.players.title}>
+          <a class="tile" href={h('players/album')} data-go="players/album" data-dive><span class="tile__no mono">1.1</span><span class="tile__title">{t.players.subs.album.title}</span><span class="tile__desc">{t.players.subs.album.desc}</span><span class="tile__go" set:html={Arrow} /></a>
+          <a class="tile tile--red" href={h('players/special')} data-go="players/special" data-dive><span class="tile__no mono">1.2</span><span class="tile__title">{t.players.subs.special.title}</span><span class="tile__desc">{t.players.subs.special.desc}</span><span class="tile__go" set:html={Arrow} /></a>
+          <a class="tile tile--line" href={INSTAGRAM} target="_blank" rel="noopener"><span class="tile__no mono">1.3</span><span class="tile__title">{t.players.subs.news.title}</span><span class="tile__desc">{t.players.subs.news.desc}</span><span class="tile__go" set:html={Ext} /><span class="sr">({t.ui.external})</span></a>
+        </nav>
+      </div></div>
+    </article>
+
+    <!-- 1.1 The album -->
+    <article class="spread" data-view="players/album" data-section="players" data-kind="sub" data-href={h('players/album')} data-title={t.players.subs.album.title}>
+      {[players.slice(0, half), players.slice(half)].map((group, i) => (
+        <div class={`page page--${i ? 'r' : 'l'}`}><div class="page__in">
+          <Head left={i ? t.players.subs.album.title : t.sections.players.title} right={i ? undefined : t.ui.flip} folio={folio('players/album', i as 0 | 1)} />
+          {i === 0 && <h2 class="sr">{t.players.subs.album.title}</h2>}
+          <div class="stickers">{group.map((p) => <div class="slot"><Sticker p={p} t={t} lang={lang} /></div>)}</div>
+        </div></div>
+      ))}
+    </article>
+
+    <!-- 1.2 Special cards -->
+    <article class="spread" data-view="players/special" data-section="players" data-kind="sub" data-href={h('players/special')} data-title={t.players.subs.special.title}>
+      <div class="page page--l tone-red"><div class="page__in">
+        <Head left={t.sections.players.title} folio={folio('players/special', 0)} />
+        <p class="kicker script">{t.sections.players.title}</p>
+        <h2 class="display display--m">{t.players.special.title}</h2>
+        <p class="lede">{t.players.special.intro}</p>
+        <ul class="chips">{t.players.special.examples.map((e) => <li>{e}</li>)}</ul>
+        <p class="note"><span class="note__tag mono">{t.ui.tbc}</span>{t.players.special.pending}</p>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.players.subs.special.title} folio={folio('players/special', 1)} />
+        <div class="specials">
+          {special.map((p) => {
+            const c = (t.players.special.cards as any)[p.special!];
+            return (
+              <div class="holo" data-holo tabindex="0" role="img" aria-label={`${p.name}: ${c.title}. ${c.note}`}>
+                <div class="holo__card">
+                  <img src={`${IMG_BASE}${p.image}`} alt="" width="560" height="560" decoding="async" />
+                  <span class="holo__shade"></span>
+                  <span class="holo__label mono">{c.label}</span>
+                  <span class="holo__star" aria-hidden="true">★</span>
+                  <span class="holo__text"><span class="holo__title">{c.title}</span><span class="holo__name">{p.name}</span><span class="holo__note mono">{c.note}</span></span>
+                  <span class="holo__foil" data-nopaint aria-hidden="true"></span><span class="holo__glare" data-nopaint aria-hidden="true"></span>
+                </div>
+              </div>
+            );
+          })}
+          <div class="specials__side">
+            <div class="emptyslot"><span class="mono">S2</span><b>{t.players.special.empty}</b></div>
+            <div class="emptyslot"><span class="mono">S3</span><b>{t.players.special.empty}</b></div>
+            <p class="hint mono">{t.players.special.tilt}</p>
+          </div>
+        </div>
+      </div></div>
+    </article>
+
+    <!-- 02 OUR STORY -->
+    <article class="spread" data-view="story" data-section="story" data-kind="gatefold" data-href={h('story')} data-title={t.sections.story.title}>
+      <div class="page page--l"><div class="page__in">
+        <Head left={brand} right={t.story.kicker} folio={folio('story', 0)} />
+        <div class="storyhead">
+          <div><p class="bigno bigno--s" aria-hidden="true">02</p><h2 class="display display--m">{t.story.title}</h2><p class="sub">{t.story.subtitle}</p></div>
+          <div class="portrait"><span class="portrait__mono">GA</span><span class="portrait__cap mono">{t.story.portrait}</span></div>
+        </div>
+        <ol class="chaps">{t.story.chapters.slice(0, 2).map((c, i) => <li><span class="chaps__no mono">{String(i + 1).padStart(2, '0')}</span><p class="chaps__label">{c.label}</p><h3>{c.title}</h3><p>{c.text}</p></li>)}</ol>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.story.title} right={t.story.subtitle} folio={folio('story', 1)} />
+        <ol class="chaps chaps--r" start="3">{t.story.chapters.slice(2).map((c, i) => <li><span class="chaps__no mono">{String(i + 3).padStart(2, '0')}</span><p class="chaps__label">{c.label}</p><h3>{c.title}</h3><p>{c.text}</p></li>)}</ol>
+        <p class="signoff script">Ambition Group</p>
+      </div></div>
+    </article>
+
+    <!-- 03 ABOUT ─ opener -->
+    <article class="spread" data-view="about" data-section="about" data-kind="opener" data-href={h('about')} data-title={t.sections.about.title}>
+      <div class="page page--l page--title tone-red"><div class="page__in">
+        <Head left={brand} folio={folio('about', 0)} />
+        <p class="bigno" aria-hidden="true">03</p>
+        <h2 class="display">{t.sections.about.title}</h2>
+        <p class="lede">{t.about.intro}</p>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.sections.about.title} right={t.ui.index} folio={folio('about', 1)} />
+        <nav class="tiles tiles--6" aria-label={t.sections.about.title}>
+          {(['identity', 'services', 'markets', 'milestones', 'staff', 'contacts'] as const).map((s, i) => (
+            <a class={`tile ${i % 3 === 1 ? 'tile--red' : i % 3 === 2 ? 'tile--line' : ''}`} href={h(`about/${s}`)} data-go={`about/${s}`} data-dive>
+              <span class="tile__no mono">3.{i + 1}</span><span class="tile__title">{t.about.subs[s].title}</span><span class="tile__desc">{t.about.subs[s].desc}</span><span class="tile__go" set:html={Arrow} />
+            </a>
+          ))}
+        </nav>
+      </div></div>
+    </article>
+
+    <!-- 3.1 Identity & method -->
+    <article class="spread" data-view="about/identity" data-section="about" data-kind="sub" data-href={h('about/identity')} data-title={t.about.subs.identity.title}>
+      <div class="page page--l"><div class="page__in">
+        <Head left={t.sections.about.title} folio={folio('about/identity', 0)} />
+        <p class="kicker script">{t.about.subs.identity.title}</p>
+        <blockquote class="slogan">{t.about.identity.slogan}</blockquote>
+        <h3 class="label mono">{t.about.identity.valuesTitle}</h3>
+        <ul class="values">{t.about.identity.values.map((v, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><b>{v}</b></li>)}</ul>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.about.subs.identity.title} folio={folio('about/identity', 1)} />
+        <h3 class="display display--s">{t.about.identity.eggsTitle}</h3>
+        <ul class="eggs">{t.about.identity.eggs.map((e, i) => <li><span class={`eggs__ico eggs__ico--${i}`} aria-hidden="true"></span><div><h4>{e.title}</h4><p>{e.text}</p></div></li>)}</ul>
+        <p class="note"><span class="note__tag mono">{t.ui.placeholder}</span>{t.about.identity.eggsNote}</p>
+      </div></div>
+    </article>
+
+    <!-- 3.2 Services -->
+    <article class="spread" data-view="about/services" data-section="about" data-kind="sub" data-href={h('about/services')} data-title={t.about.subs.services.title}>
+      <div class="page page--l page--title tone-blue"><div class="page__in">
+        <Head left={t.sections.about.title} folio={folio('about/services', 0)} />
+        <p class="kicker script">{t.about.subs.services.title}</p>
+        <h2 class="display display--m">{t.about.services.title}</h2>
+        <p class="lede">{t.about.services.lead}</p>
+        <ol class="package" aria-hidden="true">{t.about.services.items.map((s, i) => <li><span class="mono">{i + 1}</span>{s.title}</li>)}</ol>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.about.subs.services.title} folio={folio('about/services', 1)} />
+        <ol class="services">{t.about.services.items.map((s, i) => <li><span class="services__no mono">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p class="services__sub">{s.subtitle}</p><p>{s.text}</p></li>)}</ol>
+      </div></div>
+    </article>
+
+    <!-- 3.3 Markets & clubs -->
+    <article class="spread" data-view="about/markets" data-section="about" data-kind="sub" data-href={h('about/markets')} data-title={t.about.subs.markets.title}>
+      <div class="page page--l"><div class="page__in">
+        <Head left={t.sections.about.title} folio={folio('about/markets', 0)} />
+        <h2 class="display display--m">{t.about.markets.title}</h2>
+        <p class="label mono">{t.about.markets.base}</p>
+        <ul class="bases">{t.about.markets.baseList.map((b) => <li>{b}</li>)}</ul>
+        <p class="label mono">{t.about.markets.expansion}</p>
+        <ul class="stamps">{t.about.markets.list.map((m, i) => <li class={`stamp stamp--${i % 3}`}><span>{m}</span></li>)}</ul>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.about.subs.markets.title} folio={folio('about/markets', 1)} />
+        <h3 class="display display--s">{t.about.markets.clubsTitle}</h3>
+        <ul class="clubs">{clubs.map((c, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><b>{c}</b></li>)}</ul>
+        <p class="note">{t.about.markets.clubsNote}</p>
+      </div></div>
+    </article>
+
+    <!-- 3.4 Milestones -->
+    <article class="spread" data-view="about/milestones" data-section="about" data-kind="sub" data-href={h('about/milestones')} data-title={t.about.subs.milestones.title}>
+      <div class="page page--l page--title tone-red"><div class="page__in">
+        <Head left={t.sections.about.title} folio={folio('about/milestones', 0)} />
+        <p class="kicker script">{t.about.milestones.subtitle}</p>
+        <h2 class="display display--m">{t.about.milestones.title}</h2>
+        <div class="mstone mstone--hero"><p class="mstone__year">{t.about.milestones.items[0].year}</p><h3>{t.about.milestones.items[0].title}</h3><p>{t.about.milestones.items[0].text}</p></div>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.about.subs.milestones.title} folio={folio('about/milestones', 1)} />
+        {t.about.milestones.items.slice(1).map((m) => <div class="mstone"><p class="mstone__year">{m.year}</p><h3>{m.title}</h3><p>{m.text}</p></div>)}
+      </div></div>
+    </article>
+
+    <!-- 3.5 Staff -->
+    <article class="spread" data-view="about/staff" data-section="about" data-kind="sub" data-href={h('about/staff')} data-title={t.about.subs.staff.title}>
+      {[staff.slice(0, 4), staff.slice(4)].map((group, gi) => (
+        <div class={`page page--${gi ? 'r' : 'l'}`}><div class="page__in">
+          <Head left={gi ? t.about.subs.staff.title : t.sections.about.title} right={gi ? undefined : t.ui.flip} folio={folio('about/staff', gi as 0 | 1)} />
+          {gi === 0 && <h2 class="sr">{t.about.staff.title}</h2>}
+          <div class="stickers stickers--staff">
+            {group.map((s) => {
+              const info = (t.about.staff.people as any)[s.id];
+              return (
+                <div class="slot"><button class="sticker sticker--staff" type="button" data-flip aria-pressed="false" aria-label={`${s.name}, ${info.role}. ${t.ui.flip}`} data-label-front={`${s.name}, ${info.role}. ${t.ui.flip}`} data-label-back={`${s.name}. ${t.ui.flipBack}`}>
+                  <span class="sticker__in">
+                    <span class="sticker__face sticker__front">
+                      <span class="sticker__photo">{s.image ? <img src={`${IMG_BASE}${s.image}`} alt="" width="480" height="480" decoding="async" /> : <span class="sticker__mono" title={t.about.staff.photo}>{initials(s.name)}</span>}</span>
+                      <span class="sticker__plate"><span class="sticker__name">{s.name}</span><span class="sticker__meta"><span class="sticker__club">{info.role}</span></span></span>
+                    </span>
+                    <span class="sticker__face sticker__back" data-nopaint><span class="sticker__backname">{s.name}</span><span class="sticker__bio">{info.bio}</span></span>
+                  </span>
+                </button></div>
+              );
+            })}
+          </div>
+        </div></div>
+      ))}
+    </article>
+
+    <!-- 3.6 Contacts -->
+    <article class="spread" data-view="about/contacts" data-section="about" data-kind="sub" data-href={h('about/contacts')} data-title={t.about.subs.contacts.title}>
+      <div class="page page--l page--title tone-blue"><div class="page__in">
+        <Head left={t.sections.about.title} folio={folio('about/contacts', 0)} />
+        <h2 class="display display--m">{t.about.contacts.title}</h2>
+        <p class="lede">{t.about.contacts.lead}</p>
+        <dl class="contact">
+          <dt class="mono">{t.about.contacts.email}</dt><dd data-selectable><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
+          <dt class="mono">{t.about.contacts.address}</dt><dd data-selectable>{ADDRESS}</dd>
+          <dt class="mono">{t.about.contacts.follow}</dt><dd class="contact__social"><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></dd>
+        </dl>
+        <p class="legal">{t.about.contacts.legal}</p>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.about.subs.contacts.title} folio={folio('about/contacts', 1)} />
+        <form class="form" data-demo-form novalidate>
+          <label><span class="mono">{t.about.contacts.form.name}</span><input type="text" name="name" autocomplete="name" required /></label>
+          <label><span class="mono">{t.about.contacts.form.email}</span><input type="email" name="email" autocomplete="email" required /></label>
+          <label><span class="mono">{t.about.contacts.form.message}</span><textarea name="message" rows="4" required></textarea></label>
+          <label class="form__check"><input type="checkbox" name="consent" required /><span>{t.about.contacts.form.consent}</span></label>
+          <button type="submit" class="btn"><span>{t.about.contacts.form.send}</span></button>
+          <p class="form__status mono" role="status" data-idle={t.about.contacts.form.demo} data-done={t.about.contacts.form.thanks}>{t.about.contacts.form.demo}</p>
+        </form>
+        <p class="note">{t.about.contacts.privacy}</p>
+      </div></div>
+    </article>
+
+    <!-- 04 SOCIAL COMMITMENT -->
+    <article class="spread" data-view="social" data-section="social" data-kind="gatefold" data-href={h('social')} data-title={t.sections.social.title}>
+      <div class="page page--l page--title tone-red"><div class="page__in">
+        <Head left={brand} folio={folio('social', 0)} />
+        <p class="bigno" aria-hidden="true">04</p>
+        <h2 class="display display--m">{t.social.title}</h2>
+        <p class="sub">{t.social.subtitle}</p>
+        <p class="lede">{t.social.text}</p>
+      </div></div>
+      <div class="page page--r"><div class="page__in">
+        <Head left={t.social.title} right={t.social.subtitle} folio={folio('social', 1)} />
+        <div class="pending">{t.social.slots.map((s, i) => <div class={`pending__slot pending__slot--${i}`}><span class="mono">{t.ui.placeholder}</span><b>{s}</b></div>)}</div>
+        <p class="note"><span class="note__tag mono">{t.ui.tbc}</span>{t.social.pending}</p>
+      </div></div>
+    </article>
+  </main>
+
+  <nav class="pager" aria-label={t.ui.page}>
+    <a class="pager__pill" href={h('')} data-go=""><span set:html={Home} /><span>{t.ui.cover}</span></a>
+    <button type="button" class="pager__btn" data-prev aria-label={t.ui.prev}><span set:html={Arrow} /></button>
+    <p class="pager__count mono"><span data-count-now>01</span><i></i><span data-count-all>{String(VIEWS.length).padStart(2, '0')}</span></p>
+    <button type="button" class="pager__btn" data-next aria-label={t.ui.next}><span set:html={Arrow} /></button>
+    <button type="button" class="pager__pill" data-index-open aria-haspopup="dialog"><i aria-hidden="true"></i><span>{t.ui.index}</span></button>
+  </nav>
+  <button type="button" class="edge edge--prev" data-prev data-edge="prev" aria-label={t.ui.prev} set:html={Arrow} />
+  <button type="button" class="edge edge--next" data-next data-edge="next" aria-label={t.ui.next} set:html={Arrow} />
+  <nav class="tabs" aria-label={t.hero.choose}>
+    {SECTIONS.map((s) => <a class="tab" href={h(s)} data-go={s} data-sec={s} aria-label={t.sections[s].title}><b>{secNo(s)}</b><span>{t.sections[s].title}</span></a>)}
+  </nav>
+  <p class="toast mono" data-hint hidden>{t.ui.hint}</p>
+
+  <div class="index" data-index hidden role="dialog" aria-modal="true" aria-label={t.ui.index}>
+    <button class="index__close" type="button" data-index-close aria-label="×"><i></i></button>
+    <ol class="index__list">
+      {SECTIONS.map((s) => (
+        <li>
+          <a href={h(s)} data-go={s}><span class="mono">{secNo(s)}</span><b>{t.sections[s].title}</b></a>
+          <ul>{VIEWS.filter((v) => v.section === s && v.id !== s).map((v) => <li><a href={h(v.id)} data-go={v.id}>{viewTitle(v.id)}</a></li>)}</ul>
+        </li>
+      ))}
+    </ol>
+    <a class="index__cover mono" href={h('')} data-go="">← {t.ui.cover}</a>
+  </div>
+</div>

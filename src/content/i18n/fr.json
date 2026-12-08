@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "title": "Ambition Group Sport Management — L'Album",
+    "description": "Agence internationale de football. Représentation et gestion de carrière des joueurs, racontées comme un album de vignettes."
+  },
+  "slugs": {
+    "players": "joueurs",
+    "players/album": "joueurs/album",
+    "players/special": "joueurs/speciales",
+    "story": "notre-histoire",
+    "about": "a-propos",
+    "about/identity": "a-propos/identite",
+    "about/services": "a-propos/services",
+    "about/markets": "a-propos/marches",
+    "about/milestones": "a-propos/etapes",
+    "about/staff": "a-propos/equipe",
+    "about/contacts": "a-propos/contacts",
+    "social": "engagement-social"
+  },
+  "ui": {
+    "cover": "Couverture",
+    "index": "Sommaire",
+    "prev": "Page précédente",
+    "next": "Page suivante",
+    "language": "Langue",
+    "skip": "Aller au contenu",
+    "flip": "Touchez pour retourner",
+    "flipBack": "Touchez pour revenir au recto",
+    "tbc": "À confirmer",
+    "placeholder": "Provisoire",
+    "demo": "Maquette démo",
+    "swipe": "Glissez",
+    "page": "Page",
+    "of": "sur",
+    "open": "Ouvrir",
+    "loading": "On ouvre l'album",
+    "sound": "Son",
+    "back": "Retour à",
+    "external": "ouvre Instagram",
+    "motionNote": "Réduire les animations est activé : les pages changent avec des transitions simplifiées.",
+    "tbcShort": "à conf.",
+    "hint": "Faites glisser une page, ou utilisez les flèches, pour feuilleter l'album"
+  },
+  "hero": {
+    "kicker": "L'album officiel",
+    "season": "Collection 2026/27",
+    "title": [
+      "Made for",
+      "excellence",
+      "and ambition"
+    ],
+    "slogan": "Tous ensemble et unis, essayons de réaliser nos rêves.",
+    "cta": "Ouvrir l'album",
+    "choose": "Choisissez un chapitre",
+    "langHint": "Choisissez votre langue"
+  },
+  "sections": {
+    "players": {
+      "title": "Joueurs",
+      "blurb": "La collection, vignette par vignette"
+    },
+    "story": {
+      "title": "Notre histoire",
+      "blurb": "La carrière de George Atangana"
+    },
+    "about": {
+      "title": "À propos",
+      "blurb": "Identité, services, équipe"
+    },
+    "social": {
+      "title": "Engagement social",
+      "blurb": "Fondation Franck Kessié"
+    }
+  },
+  "players": {
+    "intro": "Une approche sélective pour une collaboration de qualité : nous privilégions des relations approfondies avec un nombre limité de joueurs d'élite.",
+    "lead": "Chaque joueur représenté a sa vignette. Touchez-la, elle se retourne.",
+    "subs": {
+      "album": {
+        "title": "L'Album",
+        "desc": "Huit vignettes, recto et verso"
+      },
+      "special": {
+        "title": "Vignettes spéciales",
+        "desc": "Les grandes étapes, en finition brillante"
+      },
+      "news": {
+        "title": "News",
+        "desc": "Stories et Highlights sur Instagram"
+      }
+    },
+    "albumTitle": "L'Album",
+    "role": "Poste",
+    "club": "Club",
+    "country": "Pays",
+    "represented": "Représenté par Ambition Group",
+    "backNote": "D'autres informations seront ajoutées par l'agence.",
+    "minorNote": "Informations essentielles uniquement.",
+    "special": {
+      "title": "Vignettes spéciales",
+      "intro": "Les vignettes spéciales célèbrent les grandes étapes : les débuts en équipe première, la première sélection nationale et d'autres encore. Elles ont leur propre page et une finition différente.",
+      "pending": "Le choix des étapes à célébrer sera arrêté avec l'agence.",
+      "examples": [
+        "Débuts en équipe première",
+        "Première sélection nationale",
+        "Trophées"
+      ],
+      "tilt": "Bougez la vignette pour la faire briller",
+      "cards": {
+        "can-2023": {
+          "title": "Champion d'Afrique",
+          "note": "CAN 2023 · Côte d'Ivoire",
+          "label": "Trophée"
+        }
+      },
+      "empty": "Prochaine étape"
+    }
+  },
+  "story": {
+    "title": "Notre histoire",
+    "subtitle": "La carrière de George Atangana",
+    "kicker": "Racontée en chapitres",
+    "portrait": "Portrait à fournir",
+    "chapters": [
+      {
+        "label": "2004",
+        "title": "Agent FIFA",
+        "text": "Georges Atangana débute sa carrière d'agent FIFA en 2004 et pose les bases d'une activité internationale de gestion de carrière."
+      },
+      {
+        "label": "Essor international",
+        "title": "Aux côtés des meilleurs talents du monde",
+        "text": "Marquée par une connaissance approfondie, une passion inébranlable et une expertise inégalée, sa carrière contribue à l'essor international de nombreux joueurs."
+      },
+      {
+        "label": "Nouveaux marchés",
+        "title": "Les marchés émergents du football",
+        "text": "Doté d'un esprit entrepreneurial affirmé, Georges a étendu les activités de l'agence aux marchés émergents du football, dont les Émirats arabes unis, le Qatar, la Chine, l'Inde, la Russie et les États-Unis."
+      },
+      {
+        "label": "Trois langues",
+        "title": "Italien, français et anglais",
+        "text": "Il parle couramment plusieurs langues, dont l'italien, le français et l'anglais, ce qui facilite la communication dans de nombreux contextes internationaux."
+      }
+    ]
+  },
+  "about": {
+    "intro": "Ambition Group propose un ensemble de services conçus pour accompagner ses clients sur le terrain et en dehors, afin que chacun puisse se concentrer pleinement sur son domaine d'expertise.",
+    "subs": {
+      "identity": {
+        "title": "Identité et méthode",
+        "desc": "Valeurs et détails cachés"
+      },
+      "services": {
+        "title": "Services",
+        "desc": "Une offre, toute la carrière"
+      },
+      "markets": {
+        "title": "Marchés et clubs",
+        "desc": "Là où nous travaillons"
+      },
+      "milestones": {
+        "title": "Étapes clés",
+        "desc": "L'agence au fil du temps"
+      },
+      "staff": {
+        "title": "Équipe",
+        "desc": "Celles et ceux derrière les joueurs"
+      },
+      "contacts": {
+        "title": "Contacts",
+        "desc": "Écrivez-nous"
+      }
+    },
+    "identity": {
+      "slogan": "Tous ensemble et unis, essayons de réaliser nos rêves.",
+      "valuesTitle": "Nos valeurs",
+      "values": [
+        "Proximité",
+        "Qualité",
+        "Expertise",
+        "Vision"
+      ],
+      "eggsTitle": "Les détails cachés dans l'album",
+      "eggsNote": "Propositions graphiques de cette démo, à valider avec l'agence.",
+      "eggs": [
+        {
+          "title": "Coutures rouges et bleues",
+          "text": "Comme les vieux ballons en cuir et les cols lacés des maillots d'époque : le soin sur mesure que l'agence apporte à chaque joueur."
+        },
+        {
+          "title": "Les lacets",
+          "text": "Notre histoire et Engagement social s'ouvrent en dépliant une couverture lacée, comme un col que l'on défait."
+        },
+        {
+          "title": "La doublure au monogramme",
+          "text": "Ouvrez la couverture et regardez l'intérieur : le monogramme AG se répète comme la doublure d'une veste."
+        },
+        {
+          "title": "N° 2004",
+          "text": "Le numéro de l'album sur le dos est l'année où Georges Atangana est devenu agent FIFA."
+        }
+      ]
+    },
+    "services": {
+      "title": "Une seule offre, du premier contrat au dernier match",
+      "lead": "Quatre domaines, une seule équipe aux côtés du joueur pendant toute sa carrière. Pas des phases : tout est disponible dès le premier jour.",
+      "items": [
+        {
+          "title": "Représentation sportive",
+          "subtitle": "Un partenariat de qualité et de proximité",
+          "text": "Intermédiaire accrédité auprès des plus hautes instances du football mondial, Ambition Group veille à ce que ses clients obtiennent les meilleures opportunités : négociation habile des contrats et du sponsoring, développement continu de la carrière et, surtout, contact humain."
+        },
+        {
+          "title": "Gestion de carrière",
+          "subtitle": "Une représentation globale et stratégique",
+          "text": "Ambition Group Sport Management gère tous les aspects de la représentation des footballeurs, entraîneurs et autres athlètes, en leur trouvant la meilleure situation professionnelle possible et en négociant habilement leurs contrats."
+        },
+        {
+          "title": "Accompagnement juridique et financier",
+          "subtitle": "Conseil juridique et accompagnement complet",
+          "text": "Notre équipe réunit les meilleurs conseillers juridiques du monde du football et au-delà. Nous gérons vos droits de propriété intellectuelle et d'image, vos contrats et accords de sponsoring, pour que vous puissiez vous concentrer sur vos performances."
+        },
+        {
+          "title": "Marketing et droits à l'image",
+          "subtitle": "Stratégies et partenariats de droits à l'image",
+          "text": "Grâce à notre expertise juridique et en marketing des droits à l'image, nous offrons conseil, orientation et protection juridique pour les contrats commerciaux de nos athlètes. AG travaille avec des marques internationales et des équipementiers du monde entier."
+        }
+      ]
+    },
+    "markets": {
+      "title": "Marchés",
+      "base": "Basée en",
+      "baseList": [
+        "Italie",
+        "Émirats arabes unis"
+      ],
+      "expansion": "Activités étendues à",
+      "list": [
+        "Émirats arabes unis",
+        "Qatar",
+        "Chine",
+        "Inde",
+        "Russie",
+        "États-Unis"
+      ],
+      "clubsTitle": "Les clubs de nos joueurs",
+      "clubsNote": "Les noms des clubs sont cités à titre purement informatif et n'impliquent aucun partenariat."
+    },
+    "milestones": {
+      "title": "Étapes clés",
+      "subtitle": "L'agence dans son ensemble",
+      "items": [
+        {
+          "year": "2009",
+          "title": "Création de l'agence",
+          "text": "Ambition Group Sport Management est fondée (année indiquée sur le profil LinkedIn officiel), avec son siège en Italie."
+        },
+        {
+          "year": "2017",
+          "title": "Le réseau de scouting grandit",
+          "text": "Le pôle d'identification des talents s'étoffe : Armel Kessie rejoint l'équipe Ambition Group après avoir collaboré avec des clubs depuis 2015."
+        },
+        {
+          "year": "2023–26",
+          "title": "Présence internationale",
+          "text": "Active entre l'Italie et les Émirats arabes unis, l'agence célèbre des étapes comme le titre de Franck Kessié à la CAN 2023 et des talents émergents comme Tian Varmaz Plava."
+        }
+      ]
+    },
+    "staff": {
+      "title": "Équipe",
+      "photo": "Photo à fournir",
+      "people": {
+        "georges-atangana": {
+          "role": "Fondateur et CEO",
+          "bio": "Fondée par Georges, agent FIFA depuis 2004, Ambition Group Sport Management s'est imposée comme une agence de référence sur le marché international, spécialisée dans la gestion de carrière des footballeurs du monde entier."
+        },
+        "armel-kessie": {
+          "role": "Responsable de l'identification des talents",
+          "bio": "Armel Kessie est un footballeur innovant et passionné qui suit le jeu depuis l'enfance. En 2015, il a commencé à collaborer avec plusieurs clubs et, en 2017, il a rejoint l'équipe Ambition Group."
+        },
+        "faisal-ondobo": {
+          "role": "Responsable de l'identification des talents",
+          "bio": "Passionné de football, Faisal possède une grande expérience de la détection de jeunes talents, en particulier dans des championnats et régions souvent négligés et sous-estimés, y compris les catégories CAN des U16 aux Seniors."
+        },
+        "abdel-bedi": {
+          "role": "Scout",
+          "bio": "Abdel conjugue chaque jour travail et passion pour développer AG Sport, sillonnant l'Europe, l'Afrique et le Moyen-Orient à la recherche de talents émergents, avec de solides compétences d'analyse technique."
+        },
+        "stephane-ligui": {
+          "role": "Scout",
+          "bio": "Passionné de football, Stephane sillonne l'Europe, l'Afrique et le Moyen-Orient à la recherche de talents émergents, avec de solides compétences d'analyse technique."
+        },
+        "cristina-peroni": {
+          "role": "Secrétaire",
+          "bio": "Cristina est l'assistante personnelle de M. Georges Atangana. Elle gère toutes les opérations commerciales quotidiennes de l'agence, forte de plus de 10 ans d'expérience auprès de clubs sportifs et de compétences comptables."
+        },
+        "lincoln-olagbaju": {
+          "role": "Développeur web senior",
+          "bio": "Lincoln est un développeur web pluridisciplinaire, doté d'une vaste expérience du design numérique et imprimé, qui met en forme présentations et statistiques pour les présentations techniques de football."
+        },
+        "sylvain-carretero": {
+          "role": "Social Media Manager",
+          "bio": "Sylvain est un expert des réseaux sociaux et de la gestion de l'image, titulaire d'un master en marketing digital : il accompagne l'entreprise et ses joueurs à l'ère numérique."
+        }
+      }
+    },
+    "contacts": {
+      "title": "Contacts",
+      "lead": "Joueurs, familles, clubs : écrivez-nous.",
+      "email": "E-mail",
+      "address": "Siège social",
+      "follow": "Suivez-nous",
+      "form": {
+        "name": "Nom",
+        "email": "E-mail",
+        "message": "Message",
+        "consent": "J'ai lu la politique de confidentialité et j'accepte d'être recontacté.",
+        "send": "Envoyer le message",
+        "demo": "Démo : le formulaire n'envoie encore rien.",
+        "thanks": "Démo uniquement : rien n'a été envoyé."
+      },
+      "legal": "Ambition Group Sport Management S.R.L. · TVA 03333821209",
+      "privacy": "Confidentialité et cookies (à rédiger avec le conseil juridique)"
+    }
+  },
+  "social": {
+    "title": "Engagement social",
+    "subtitle": "Fondation Franck Kessié",
+    "text": "Une section dédiée à la Fondation Franck Kessié et à l'engagement social d'Ambition Group.",
+    "pending": "Les textes et images seront publiés ici après l'accord écrit de Franck Kessié et de la fondation.",
+    "slots": [
+      "Photo approuvée",
+      "Texte approuvé",
+      "Projets"
+    ]
+  }
+}
