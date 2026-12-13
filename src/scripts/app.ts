@@ -428,7 +428,9 @@ function bind() {
   addEventListener('pointerdown', (e) => {
     if (drag || busy || cur < 0 || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const t = e.target as HTMLElement;
-    if (t.closest('[data-index], .bar, .pager, .edge, .tab, input, textarea, [data-holo], [data-selectable]')) return;
+    // Interactive stickers own their pointer sequence: a small touch movement must not
+    // be mistaken for a page turn and swallow the button's click on mobile.
+    if (t.closest('[data-index], .bar, .pager, .edge, .tab, input, textarea, [data-holo], [data-selectable], [data-flip]')) return;
     drag = { x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, mode: '', dir: 1, target: cur, newSide: 0, tl: null, span: 1, prog: 0 };
   }, { passive: true });
   addEventListener('pointermove', (e) => {
@@ -437,7 +439,8 @@ function bind() {
     if (now > d.lt) { d.v = (e.clientX - d.lx) / (now - d.lt); d.lx = e.clientX; d.lt = now; }
     if (!d.mode) {
       if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
-      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      const threshold = e.pointerType === 'touch' ? 18 : 10;
+      if (Math.abs(dx) < threshold || Math.abs(dx) < Math.abs(dy) * 1.2) return;
       d.dir = dx < 0 ? 1 : -1; d.target = cur + d.dir;
       const inView = single && ((d.dir === 1 && side === 0) || (d.dir === -1 && side === 1));
       // within a spread on the phone, to/from the cover, past the last page, reduced motion or no 3D: resolved on release
