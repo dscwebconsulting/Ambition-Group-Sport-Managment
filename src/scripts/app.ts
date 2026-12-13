@@ -111,6 +111,10 @@ function layoutView(i: number, rest = true) {
 function placeCurrent() { if (cur >= 0 && gl) ([0, 1] as const).forEach((s) => place(views[cur].pages[s], gl!.pageRect(s))); }
 function placeCta() {
   const b = $('.hero__cta', root); if (!b || !gl) return;
+  if (single) {
+    Object.assign(b.style, { left: '50%', top: 'calc(var(--bar-h) + 8px)', width: '180px', height: '44px', transform: 'translateX(-50%)' });
+    return;
+  }
   const r = gl.heroRect(); Object.assign(b.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
 }
 

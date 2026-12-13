@@ -336,7 +336,12 @@ export class AlbumScene {
     this.rig.rotation.set(hero * (-.42 + Math.sin(t * .7) * .025 + this.pys * .12), hero * (.26 + Math.sin(t * .5) * .03), hero * (-.2 + this.pxs * -.14 + Math.sin(t * .9) * .012), 'YXZ');
     this.rig.position.y = hero * (.62 + Math.sin(t * 1.1) * .035);
     this.book.position.x = (-(W + M) / 2) * hero;
-    for (const m of this.decor.children as THREE.Mesh[]) if (m.userData.late) { (m.material as THREE.MeshStandardMaterial).opacity = s.open; m.visible = s.open > .02; }
+    const showCoverDecor = !this.single || hero < .02;
+    for (const m of this.decor.children as THREE.Mesh[]) {
+      const openOnly = !!m.userData.late;
+      if (openOnly) (m.material as THREE.MeshStandardMaterial).opacity = s.open;
+      m.visible = showCoverDecor && (!openOnly || s.open > .02);
+    }
     this.syncCamera();
     const key = `${this.cam.x.toFixed(4)},${this.cam.y.toFixed(4)},${this.cam.z.toFixed(4)},${s.hL.toFixed(4)}`;
     if (key !== this.lastCam) { this.lastCam = key; this.onCamera?.(); }
