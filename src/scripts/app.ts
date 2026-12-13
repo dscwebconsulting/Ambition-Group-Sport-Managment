@@ -175,10 +175,10 @@ function buildDecor() {
 function unflip(b: HTMLElement) { b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', b.dataset.labelFront!); }
 async function showDom(i: number, dur = .34) {
   const v = views[i];
-  views.forEach((x) => { if (x !== v) { x.el.classList.remove('is-current', 'live'); x.el.inert = true; gsap.set(x.pages, { opacity: 0 }); } });
+  views.forEach((x) => { if (x !== v) { x.el.classList.remove('is-current', 'live'); x.pages.forEach((p) => p.classList.remove('is-active')); x.el.inert = true; gsap.set(x.pages, { opacity: 0 }); } });
   v.el.classList.add('is-current'); v.el.inert = false; domOn = true;
   gl ? placeCurrent() : layoutView(i);
-  v.pages.forEach((p) => (p.scrollTop = 0));
+  v.pages.forEach((p, index) => { p.classList.toggle('is-active', index === side); p.scrollTop = 0; });
   await wait(gsap.fromTo(v.pages, { opacity: 0 }, { opacity: 1, duration: reduced.matches ? .01 : dur, ease: 'power1.out' }));
   if (gl) { gl.setTop(0, pageTex(i, 0, true)); gl.setTop(1, pageTex(i, 1, true)); }
   v.el.classList.add('live');
@@ -328,6 +328,7 @@ async function pan(s: 0 | 1) {
   side = s;
   if (gl && !reduced.matches) await wait(gl.moveCam(gl.frame(readFrame()), .6, 'power3.inOut'));
   else if (gl) { gl.setCam(gl.frame(readFrame())); placeCurrent(); }
+  if (cur >= 0) views[cur].pages.forEach((p, index) => p.classList.toggle('is-active', index === side));
 }
 function next() { if (cur < 0) return go(0); if (single && side === 0) return go(cur, { side: 1 }); if (cur < views.length - 1) return go(cur + 1); nudge(1); }
 function prev() { if (cur < 0) return; if (single && side === 1) return go(cur, { side: 0 }); return go(cur - 1); }
